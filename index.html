@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>N3 Home</title>
+<meta name="theme-color" id="tc" content="#E9EEF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="N3 Home">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<script src="config.js"></script>
+<script src="demo.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F2F2F7;--card:#FFFFFF;--sheet:#F2F2F7;--fill:#E9E9EE;--fill2:#DCDCE2;
+  --ink:#111113;--inv:#FFFFFF;--t2:#6C6C72;--t3:#A3A3A9;--sep:rgba(60,60,67,.16);
+  --red:#D92D20;--red-bg:#FDECEA;--orange:#C4560A;--orange-bg:#FEF0E3;--green:#0C8A4F;--green-bg:#E5F5EC;
+  --wa:#1FAF54;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;--bg:#000000;--card:#1C1C1E;--sheet:#1C1C1E;--fill:#2C2C2E;--fill2:#3A3A3C;
+  --ink:#F5F5F7;--inv:#111113;--t2:#9A9AA0;--t3:#636366;--sep:rgba(84,84,88,.55);
+  --red:#FF6B5E;--red-bg:rgba(255,107,94,.16);--orange:#FFA24C;--orange-bg:rgba(255,162,76,.16);--green:#34D17E;--green-bg:rgba(52,209,126,.15);
+  --shadow:none}}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#000000;--card:#1C1C1E;--sheet:#1C1C1E;--fill:#2C2C2E;--fill2:#3A3A3C;
+  --ink:#F5F5F7;--inv:#111113;--t2:#9A9AA0;--t3:#636366;--sep:rgba(84,84,88,.55);
+  --red:#FF6B5E;--red-bg:rgba(255,107,94,.16);--orange:#FFA24C;--orange-bg:rgba(255,162,76,.16);--green:#34D17E;--green-bg:rgba(52,209,126,.15);
+  --shadow:none}
+:root[data-theme=dark] .sheet .list,:root[data-theme=dark] .sheet .card{background:var(--fill)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet .list,:root:not([data-theme=light]) .sheet .card{background:var(--fill)}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+html.big body{zoom:1.14}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 var(--font);-webkit-font-smoothing:antialiased;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html.simple body{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.press{transition:transform .12s,opacity .12s}.press:active{transform:scale(.97);opacity:.85}
+
+/* Header */
+.top{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px 6px}
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--t2);letter-spacing:.01em}
+.eyebrow svg{width:16px;height:16px;color:var(--ink)}
+.hrow{display:flex;align-items:flex-start;gap:10px;margin-top:6px}
+.hrow h1{flex:1;font-size:31px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:0}
+.ib{width:38px;height:38px;border-radius:50%;background:var(--fill);display:grid;place-items:center;flex:none;color:var(--ink)}
+.ib svg{width:19px;height:19px}
+.ib.spin svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sub{margin:6px 0 0;font-size:15px;color:var(--t2)}
+.sub b{color:var(--ink);font-weight:600}
+.sub .r{color:var(--red);font-weight:600}.sub .o{color:var(--orange);font-weight:600}.sub .g{color:var(--green);font-weight:600}
+main{max-width:720px;margin:0 auto;padding:8px 16px 20px}
+.note{max-width:688px;margin:8px auto 0;padding:12px 14px;border-radius:14px;background:var(--red-bg);color:var(--red);font-size:15px;font-weight:600}
+
+/* Building blocks */
+.sec{margin-top:26px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 8px}
+.sech h2{font-size:21px;font-weight:700;letter-spacing:-.01em;margin:0}
+.sech button,.sech a{font-size:15px;font-weight:600;color:var(--t2)}
+.gh{font-size:13px;color:var(--t2);margin:22px 16px 7px;letter-spacing:.01em}
+.gf{font-size:13px;color:var(--t2);margin:7px 16px 0;line-height:1.4}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow)}
+.list{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.list>*+*{box-shadow:inset 0 .5px 0 var(--sep)}
+.empty{padding:22px 16px;text-align:center;color:var(--t2);font-size:15px}
+
+/* Status card */
+.hero{background:var(--ink);color:var(--inv);border-radius:24px;padding:20px 20px 16px;margin-top:10px}
+.hero .lbl{font-size:14px;opacity:.7;font-weight:500}
+.hero .amt{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.hero .of{font-size:14px;opacity:.7}
+.bar{height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin:14px 0 16px}
+.bar i{display:block;height:100%;border-radius:3px;background:currentColor;transition:width .5s}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:.5px solid color-mix(in srgb,currentColor 22%,transparent);padding-top:12px}
+.stats div+div{border-left:.5px solid color-mix(in srgb,currentColor 22%,transparent);padding-left:14px}
+.stats b{display:block;font-size:22px;font-weight:700}
+.stats span{font-size:13px;opacity:.7}
+
+/* Tenant rows */
+.trow{display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;min-height:64px;width:100%;text-align:left}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none;background:var(--fill);color:var(--ink);position:relative}
+.av.on{background:var(--ink);color:var(--inv)}
+.av.empty{background:transparent;box-shadow:inset 0 0 0 1.5px var(--t3);color:var(--t2)}
+.tx{flex:1;min-width:0;display:block}
+.tx b{display:block;font-weight:600;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx small{display:block;font-size:14px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-red{color:var(--red)!important}.c-orange{color:var(--orange)!important}.c-green{color:var(--green)!important}
+.amt2{font-size:15px;font-weight:600;color:var(--t2);white-space:nowrap}
+.acts{display:flex;gap:8px;flex:none}
+.cb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cb svg{width:20px;height:20px}
+.cb.wa{background:var(--wa);color:#fff}
+.cb.ok{background:var(--ink);color:var(--inv)}
+.chev{width:8px;height:14px;color:var(--t3);flex:none}
+
+/* Room grid */
+.search{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:0 12px;height:40px;margin:0 0 10px}
+.search svg{width:17px;height:17px;color:var(--t2);flex:none}
+.search input{flex:1;border:0;background:transparent;font-size:17px;outline:none;height:40px}
+.segc{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px}
+.segc button{flex:1;min-height:34px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);transition:background .2s}
+.segc button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+:root[data-theme=dark] .segc button[aria-pressed=true]{background:var(--fill2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .segc button[aria-pressed=true]{background:var(--fill2)}}
+.floor{margin-top:20px}
+.floor h3{font-size:15px;font-weight:600;margin:0 4px 12px;display:flex;justify-content:space-between;color:var(--t2)}
+.floor h3 b{color:var(--ink);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:16px 8px}
+.room{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.room .c{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--t3);color:var(--t2)}
+.room.on .c{background:var(--ink);color:var(--inv);box-shadow:none}
+.room .d{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;border:2.5px solid var(--bg)}
+.d.red{background:var(--red)}.d.orange{background:var(--orange)}.d.green{background:var(--green)}.d.blue{background:#4F7DF3}
+.room .n{font-size:13px;font-weight:600;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room .s{font-size:12px;color:var(--t2);margin-top:-3px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.room.dim{opacity:.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:16px 4px 0;font-size:13px;color:var(--t2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+/* Money */
+.mbar{display:flex;align-items:center;gap:8px;margin-top:8px}
+.mbar b{flex:1;text-align:center;font-size:19px;font-weight:700}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.trio div{background:var(--card);border-radius:16px;padding:14px 12px;box-shadow:var(--shadow)}
+.trio b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.trio span{font-size:13px;color:var(--t2)}
+.trio .net{background:var(--ink);color:var(--inv)}.trio .net span{color:inherit;opacity:.7}
+.chart{padding:16px}
+.chart .r{display:grid;grid-template-columns:40px minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:13px;margin-bottom:10px}
+.chart .r:last-child{margin-bottom:0}
+.chart .t{display:grid;gap:3px}
+.chart .t i{display:block;height:8px;border-radius:4px;background:var(--ink);min-width:2px}
+.chart .t i.e{background:var(--t3)}
+.chart .v{text-align:right;font-weight:600}
+.kv{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:50px}
+.kv span{flex:1}
+.kv b{font-weight:600}
+.kv small{color:var(--t2);font-size:14px}
+.xbtn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--t3);flex:none}
+.xbtn svg{width:15px;height:15px}
+
+/* Settings rows */
+.row{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;width:100%;text-align:left}
+.row>span:first-child{flex:none;color:var(--ink)}
+.row input:not([type=checkbox]),.row select{flex:1;border:0;background:transparent;text-align:right;font-size:17px;min-height:48px;padding:0;outline:none;color:var(--ink);min-width:0}
+.row input::placeholder{color:var(--t3)}
+.row input[type=date],.row input[type=month]{color:var(--ink);-webkit-appearance:none;appearance:none}
+.row input[type=date]::-webkit-date-and-time-value,.row input[type=month]::-webkit-date-and-time-value{text-align:right}
+.row .rp{color:var(--t2);font-style:normal;margin-left:auto}
+.row .rp+input{flex:0 1 auto;width:100%}
+.row em{flex:1;text-align:right;font-style:normal;color:var(--t2)}
+.row em.set{color:var(--ink)}
+.row .cnt{margin-left:auto;color:var(--t2)}
+.row .tag{margin-left:auto}
+.row.link{color:var(--ink)}
+.row.danger{color:var(--red);justify-content:center;font-weight:600}
+.row textarea{flex:1;border:0;background:transparent;font-size:17px;padding:13px 0;min-height:90px;resize:none;outline:none}
+.sw{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill2);position:relative;margin-left:auto;flex:none;transition:background .2s;cursor:pointer}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .22s}
+.sw:checked{background:var(--green)}
+.sw:checked::after{transform:translateX(20px)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--fill);color:var(--t2);white-space:nowrap}
+.tag.red{background:var(--red-bg);color:var(--red)}.tag.orange{background:var(--orange-bg);color:var(--orange)}.tag.green{background:var(--green-bg);color:var(--green)}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font-weight:600;font-size:17px;width:100%;padding:0 14px;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.dark{background:var(--ink);color:var(--inv)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.soft{background:var(--fill);color:var(--ink)}
+.btn.sm{min-height:40px;font-size:15px;border-radius:12px;width:auto;padding:0 14px}
+.btn:disabled{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.chips button{min-height:36px;padding:0 14px;border-radius:999px;background:var(--fill);font-size:15px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
+
+/* Tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -.5px 0 var(--sep)}
+.tabs button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;font-size:11px;font-weight:600;color:var(--t3);position:relative}
+.tabs svg{width:25px;height:25px}
+.tabs button[aria-current=page]{color:var(--ink)}
+.tabs .dot{position:absolute;top:0;left:calc(50% + 7px);min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+html.simple .tabs{display:none}
+
+/* Simple mode */
+.s-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.s-tiles div{background:var(--card);border-radius:18px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.s-tiles b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.s-tiles span{font-size:14px;color:var(--t2);font-weight:500}
+.s-tiles .hot{background:var(--red);color:#fff}.s-tiles .hot span{color:inherit;opacity:.9}
+.s-card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.s-head{display:flex;align-items:center;gap:12px}
+.s-head .av{width:50px;height:50px;font-size:15px}
+.s-head b{display:block;font-size:20px;font-weight:700}
+.s-head small{display:block;font-size:15px;color:var(--t2)}
+.s-head .amt2{margin-left:auto;font-size:17px;color:var(--ink)}
+.s-st{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:16px;font-weight:600;background:var(--fill);color:var(--t2)}
+.s-st.red{background:var(--red-bg);color:var(--red)}.s-st.orange{background:var(--orange-bg);color:var(--orange)}
+.s-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.s-btns .btn{min-height:54px;border-radius:16px}
+.s-ok{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:17px}
+.s-ok i{width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;flex:none}
+.s-ok span{flex:1}
+.s-ok small{color:var(--t2);font-size:14px}
+.allgood{text-align:center;padding:30px 20px}
+.allgood i{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:var(--green-bg);color:var(--green);font-style:normal}
+.allgood i svg{width:30px;height:30px}
+.allgood b{display:block;font-size:20px}
+.allgood span{color:var(--t2);font-size:15px}
+.linkbtn{display:block;margin:28px auto 0;color:var(--t2);font-size:15px;font-weight:600;min-height:44px}
+
+/* Sheets */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .28s;z-index:50}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:94vh;display:flex;flex-direction:column;background:var(--sheet);border-radius:14px 14px 0 0;transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.72,0,1);visibility:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.sheet.open{transform:none;visibility:visible}
+@media (min-width:640px){.sheet{left:50%;right:auto;width:560px;margin-left:-280px;bottom:16px;border-radius:16px;max-height:88vh}}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--fill2);margin:7px auto 0;flex:none}
+.sbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 8px 8px;flex:none}
+.sbar b{font-size:17px;font-weight:600;text-align:center;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar .tl{justify-self:start;color:var(--ink);font-size:17px;min-height:44px;padding:0 10px}
+.sbar .tr{justify-self:end;color:var(--ink);font-size:17px;font-weight:700;min-height:44px;padding:0 10px}
+.sbar .tr:disabled{opacity:.4}
+.sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 24px;overscroll-behavior:contain}
+.sbody .gh:first-child{margin-top:6px}
+.paycard{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:8px}
+.paycard .top2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.paycard .top2 b{font-size:17px}
+.paycard .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.paycard .arr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 0;margin-top:10px;box-shadow:inset 0 .5px 0 var(--sep)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px}
+.days button{aspect-ratio:1;border-radius:50%;font-size:17px;font-weight:500;display:grid;place-items:center}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--inv);font-weight:700}
+.days button.today{color:var(--red);font-weight:700}
+.days button[aria-pressed=true].today{color:var(--inv)}
+#rcText{width:100%;border:0;background:var(--card);border-radius:16px;padding:16px;font:15px/1.55 ui-monospace,"SF Mono",Menlo,monospace;min-height:290px;resize:none;color:var(--ink)}
+.alert-box{padding:4px 4px 0;text-align:center}
+.alert-box p{color:var(--t2);font-size:15px;margin:0 8px 16px}
+.alert-box .btn+.btn{margin-top:8px}
+
+/* Snack, guide, skeleton */
+#snack{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:80;max-width:520px;margin:0 auto;background:color-mix(in srgb,var(--ink) 94%,transparent);color:var(--inv);border-radius:16px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:4px;transform:translateY(calc(100% + 140px));visibility:hidden;pointer-events:none;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility 0s .3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+html.simple #snack{bottom:calc(16px + env(safe-area-inset-bottom))}
+#snack.show{transform:none;visibility:visible;pointer-events:auto;transition:transform .3s cubic-bezier(.32,.72,0,1)}
+#snack span{flex:1;font-size:15px;font-weight:600;padding:10px 0}
+#snack button{color:var(--inv);font-size:15px;font-weight:700;min-height:42px;padding:0 10px;border-radius:10px}
+#snack button:disabled{opacity:.4}
+#guide{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;flex-direction:column;justify-content:flex-end;padding:24px 24px calc(28px + env(safe-area-inset-bottom))}
+#guide.show{display:flex}
+#guide .gi{width:76px;height:76px;border-radius:22px;background:var(--ink);color:var(--inv);display:grid;place-items:center;margin-bottom:26px}
+#guide .gi svg{width:38px;height:38px}
+#guide h2{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+#guide p{font-size:18px;color:var(--t2);margin:0 0 34px;max-width:460px;line-height:1.45}
+#guide .gd{display:flex;gap:6px;margin-bottom:18px}
+#guide .gd i{width:8px;height:8px;border-radius:4px;background:var(--fill2);transition:width .25s}
+#guide .gd i.on{width:22px;background:var(--ink)}
+.sk{background:linear-gradient(90deg,var(--fill) 0%,var(--fill2) 50%,var(--fill) 100%);background-size:200% 100%;animation:sk 1.2s linear infinite;border-radius:14px}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* ===== Liquid Glass ===== */
+:root{--wall1:#E9EEF6;--wall2:#F6EFE8;--blobA:rgba(122,160,255,.30);--blobB:rgba(255,176,128,.28);--blobC:rgba(186,150,255,.22);
+  --glass:rgba(255,255,255,.62);--glass-strong:rgba(250,250,252,.82);--glass-line:rgba(255,255,255,.75);--glass-edge:rgba(0,0,0,.06);
+  --card:rgba(255,255,255,.78);--sheet:rgba(244,244,248,.94);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.22);
+  --gshadow:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(255,255,255,.35) inset,0 10px 30px rgba(20,30,60,.08),0 1px 2px rgba(20,30,60,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wall1:#07080C;--wall2:#0E0B12;--blobA:rgba(70,110,255,.22);--blobB:rgba(255,120,60,.14);--blobC:rgba(150,90,255,.18);
+  --glass:rgba(38,38,44,.55);--glass-strong:rgba(30,30,34,.84);--glass-line:rgba(255,255,255,.14);--glass-edge:rgba(255,255,255,.06);
+  --card:rgba(32,32,38,.72);--sheet:rgba(26,26,30,.93);--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);
+  --gshadow:0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--wall1:#07080C;--wall2:#0E0B12;--blobA:rgba(70,110,255,.22);--blobB:rgba(255,120,60,.14);--blobC:rgba(150,90,255,.18);
+  --glass:rgba(38,38,44,.55);--glass-strong:rgba(30,30,34,.84);--glass-line:rgba(255,255,255,.14);--glass-edge:rgba(255,255,255,.06);
+  --card:rgba(32,32,38,.72);--sheet:rgba(26,26,30,.93);--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);
+  --gshadow:0 1px 0 rgba(255,255,255,.14) inset,0 -1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.4)}
+:root[data-theme=dark] .sheet .list,:root[data-theme=dark] .sheet .card{background:rgba(255,255,255,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sheet .list,:root:not([data-theme=light]) .sheet .card{background:rgba(255,255,255,.07)}}
+body{background:var(--wall1)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vmax 50vmax at 8% 0%,var(--blobA),transparent 60%),radial-gradient(55vmax 45vmax at 100% 30%,var(--blobB),transparent 60%),radial-gradient(60vmax 50vmax at 30% 100%,var(--blobC),transparent 62%),linear-gradient(180deg,var(--wall1),var(--wall2))}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:var(--gshadow);border:.5px solid var(--glass-edge)}
+.card,.list,.trio div,.s-tiles div,.s-card,.paycard{background:var(--card);box-shadow:var(--gshadow);border:.5px solid var(--glass-edge)}
+.sheet .list,.sheet .card,.sheet .paycard{box-shadow:0 1px 0 var(--glass-line) inset}
+.list>*+*{box-shadow:inset 0 .5px 0 var(--sep)}
+.ib{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:var(--gshadow);border:.5px solid var(--glass-edge);width:42px;height:42px}
+.search{background:var(--glass);box-shadow:var(--gshadow);border:.5px solid var(--glass-edge);height:44px;border-radius:22px}
+.segc{background:var(--fill);border-radius:999px;padding:3px}
+.segc button{border-radius:999px;min-height:36px}
+.segc button[aria-pressed=true]{background:var(--glass-strong)!important;box-shadow:0 1px 0 var(--glass-line) inset,0 2px 8px rgba(0,0,0,.12)!important}
+.hero{background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 92%,#5A6BFF) 0%,var(--ink) 60%);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 18px 40px rgba(10,15,40,.22);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 38%)}
+:root[data-theme=dark] .hero{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:var(--ink);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:.5px solid rgba(255,255,255,.14)}
+:root[data-theme=dark] .hero .bar{background:rgba(255,255,255,.14)}:root[data-theme=dark] .hero .bar i{background:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:var(--ink);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:.5px solid rgba(255,255,255,.14)}
+  :root:not([data-theme=light]) .hero .bar{background:rgba(255,255,255,.14)}:root:not([data-theme=light]) .hero .bar i{background:var(--ink)}}
+/* Tab bar melayang (seperti iOS 26) */
+.tabs{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 28px));padding:6px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);box-shadow:var(--gshadow),0 14px 40px rgba(0,0,0,.14);border:.5px solid var(--glass-edge)}
+.tabs button{border-radius:999px;padding:7px 0 6px;transition:background .25s,color .25s}
+.tabs button[aria-current=page]{background:var(--glass-strong);box-shadow:0 1px 0 var(--glass-line) inset,0 2px 10px rgba(0,0,0,.08)}
+.tabs .dot{top:2px}
+/* Bar atas ringkas saat menggulir */
+.mini{position:fixed;left:0;right:0;top:0;z-index:15;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;text-align:center;font-size:16px;font-weight:600;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:.5px solid var(--glass-edge);transform:translateY(-110%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+.mini.on{transform:none}
+/* Panel bawah dari kaca */
+.sheet{background:var(--sheet);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-radius:28px 28px 0 0;box-shadow:0 1px 0 var(--glass-line) inset,0 -10px 40px rgba(0,0,0,.14)}
+@media (min-width:640px){.sheet{border-radius:28px}}
+.scrim{background:rgba(0,0,0,.22)}
+.sbar .tl,.sbar .tr{background:var(--glass-strong);border-radius:999px;min-height:38px;padding:0 16px;margin:0 4px;box-shadow:0 1px 0 var(--glass-line) inset,0 1px 4px rgba(0,0,0,.08);font-size:16px}
+.sbar .tr{background:var(--ink);color:var(--inv)}
+#snack{background:var(--glass-strong);color:var(--ink);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--gshadow),0 14px 40px rgba(0,0,0,.18);border:.5px solid var(--glass-edge);border-radius:999px;padding-left:20px;bottom:calc(88px + env(safe-area-inset-bottom))}
+#snack button{color:var(--ink);border-radius:999px}
+.btn{border-radius:999px}
+.btn.dark{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 16px rgba(0,0,0,.14)}
+.btn.wa{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px rgba(31,175,84,.28)}
+.btn.soft{background:var(--glass-strong);box-shadow:var(--gshadow)}
+.cb.wa{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 12px rgba(31,175,84,.3)}
+.cb.ok{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 4px 12px rgba(0,0,0,.16)}
+.room .c{background:var(--glass);box-shadow:var(--gshadow),inset 0 0 0 1.5px var(--t3)}
+.room.on .c{background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 85%,#fff) ,var(--ink) 55%);box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 6px 14px rgba(0,0,0,.16)}
+.room .d{border-color:var(--wall1)}
+.s-tiles .hot{background:linear-gradient(160deg,#FF5A4E,#D92D20);box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 10px 24px rgba(217,45,32,.28);border:0}
+#guide{background:transparent;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+#guide::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet)}
+.days button[aria-pressed=true]{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 4px 10px rgba(0,0,0,.18)}
+/* Kalender jatuh tempo */
+.cal{padding:12px 10px 10px}
+.cal .wk,.cal .gr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.cal .wk span{font-size:12px;font-weight:600;color:var(--t2);padding-bottom:6px}
+.cal .gr button{min-height:46px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px;font-variant-numeric:tabular-nums}
+.cal .gr button i{display:flex;gap:2px;height:6px}
+.cal .gr button i b{width:6px;height:6px;border-radius:50%;background:var(--t3)}
+.cal .gr button i b.red{background:var(--red)}.cal .gr button i b.orange{background:var(--orange)}.cal .gr button i b.green{background:var(--green)}
+.cal .gr button.today{color:var(--red);font-weight:700}
+.cal .gr button[aria-pressed=true]{background:var(--ink);color:var(--inv)}
+.cal .gr button[aria-pressed=true] i b{box-shadow:0 0 0 1.5px var(--inv)}
+.cal .gr .blank{min-height:46px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tabs,.ib,.sheet,#snack,.mini{background:var(--glass-strong)}}
+
+
+/* ===== N3 Home: layar masuk, sambutan, latihan ===== */
+button,a,label{touch-action:manipulation}
+#gate{position:fixed;inset:0;z-index:100;background:var(--wall1);display:none;overflow:auto;-webkit-user-select:none;user-select:none}
+#gate.show{display:block}
+#gate::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 20% 15%,var(--blobA),transparent 70%),radial-gradient(45% 35% at 85% 40%,var(--blobB),transparent 70%),radial-gradient(40% 35% at 30% 90%,var(--blobC),transparent 70%);pointer-events:none}
+.gwrap{position:relative;min-height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;padding:calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
+.gwrap[hidden]{display:none}
+.gart{flex:1;display:flex;align-items:center;justify-content:center;min-height:200px}
+.gart .tile{width:132px;height:132px;border-radius:34px;display:grid;place-items:center;background:var(--card);box-shadow:0 18px 50px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6)}
+.gart .tile svg{width:64px;height:64px}
+.gart .tile.wa{color:var(--wa)} .gart .tile.bell{color:var(--orange)}
+.gart img{width:132px;height:132px;border-radius:34px;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.gwrap h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+.gwrap p.lead{font-size:18px;line-height:1.45;color:var(--t2);margin:0 0 26px}
+.gwrap .gd{display:flex;gap:6px;margin-bottom:18px}
+.gwrap .gd i{width:8px;height:8px;border-radius:4px;background:var(--fill2);transition:width .25s}
+.gwrap .gd i.on{width:22px;background:var(--ink)}
+.gbtn{min-height:56px;font-size:18px;border-radius:18px}
+.gwrap .linkbtn{margin-top:10px}
+#gPin{align-items:center;text-align:center;justify-content:center}
+#gPin .glogo{width:72px;height:72px;border-radius:20px;margin:0 auto 18px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+#gPin h1{font-size:26px;margin-bottom:6px}
+#pinMsg{font-size:16px;color:var(--t2);min-height:44px;margin:0 0 14px;display:flex;align-items:center;justify-content:center}
+#pinMsg.err{color:var(--red);font-weight:600}
+.pdots{display:flex;gap:16px;justify-content:center;margin-bottom:30px}
+.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--t2);transition:background .12s,border-color .12s}
+.pdots i.on{background:var(--ink);border-color:var(--ink)}
+.pdots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,80px);gap:16px 26px;justify-content:center}
+.pad button{width:80px;height:80px;border-radius:50%;font-size:32px;font-weight:500;color:var(--ink);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:0 2px 10px rgba(0,0,0,.05);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transition:transform .08s,background .12s}
+:root[data-theme=dark] .pad button{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pad button{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.12)}}
+.pad button:active{transform:scale(.92);background:var(--fill2)}
+.pad button.ghost{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;font-weight:600;color:var(--t2)}
+.pad button.ghost svg{width:30px;height:30px}
+.pad.wait{opacity:.4;pointer-events:none}
+#tryDemo{margin-top:22px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#demoBar{position:relative;z-index:5;display:flex;align-items:center;gap:10px;max-width:688px;margin:calc(8px + env(safe-area-inset-top)) auto 0;padding:10px 10px 10px 16px;border-radius:16px;background:var(--orange-bg);color:var(--orange);font-size:15px;font-weight:600}
+#demoBar span{flex:1}
+#demoBar button{min-height:40px;padding:0 14px;border-radius:12px;background:var(--orange);color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.pend{max-width:688px;margin:8px auto 0;padding:10px 14px;border-radius:14px;background:var(--orange-bg);color:var(--orange);font-size:15px;font-weight:600;text-align:center}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Masuk ke N3 Home">
+  <div class="gwrap" id="gWelcome" hidden>
+    <div class="gart" id="wArt"></div>
+    <h1 id="wTitle"></h1>
+    <p class="lead" id="wText"></p>
+    <div class="gd" id="wDots"></div>
+    <button type="button" class="btn dark press gbtn" id="wNext">Lanjut</button>
+    <button type="button" class="linkbtn" id="wSkip">Lewati</button>
+  </div>
+  <div class="gwrap" id="gPin" hidden>
+    <img class="glogo" src="icon-192.png" alt="">
+    <h1>Masukkan PIN</h1>
+    <p id="pinMsg" role="status">6 angka PIN N3 Home</p>
+    <div class="pdots" id="pDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <span></span><button type="button" data-k="0">0</button>
+      <button type="button" class="ghost" data-k="del" aria-label="Hapus angka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-6 7 6 7h12z"/><path d="m16 9.5-5 5M11 9.5l5 5"/></svg></button>
+    </div>
+    <button type="button" class="linkbtn" id="tryDemo">Coba dulu dengan data contoh</button>
+  </div>
+</div>
+<div id="demoBar" hidden><span>Mode latihan. Data contoh, tidak ada yang tersimpan.</span><button type="button" id="demoExit">Selesai</button></div>
+
+<div class="mini" id="mini" aria-hidden="true">N3 Coliving</div>
+<header class="top">
+  <div class="eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 1.8 11h20.4Z"/><rect x="4.5" y="12.8" width="15" height="9.7"/></svg>N3 Coliving</div>
+  <div class="hrow">
+    <h1 id="greet">Halo</h1>
+    <button class="ib press" id="themeBtn" aria-label="Ganti tema"></button>
+    <button class="ib press" id="refresh" aria-label="Muat ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+  </div>
+  <p class="sub" id="sub">&nbsp;</p>
+</header>
+<div class="note" id="note" role="status" hidden></div>
+<div class="pend" id="pend" role="status" hidden></div>
+
+<main>
+  <div id="loading">
+    <div class="sk" style="height:178px;border-radius:24px;margin-top:10px"></div>
+    <div class="sk" style="height:22px;width:40%;margin-top:28px"></div>
+    <div class="sk" style="height:200px;margin-top:10px"></div>
+  </div>
+
+  <!-- MODE SEDERHANA -->
+  <section id="vSimple" hidden>
+    <div class="s-tiles" id="sTiles"></div>
+    <div class="sech" style="margin-top:26px"><h2 id="sTitle">Perlu ditagih</h2></div>
+    <div id="sList"></div>
+    <div id="sDoneWrap"><div class="sech" style="margin-top:22px"><h2>Sudah bayar</h2></div><div class="list" id="sDone"></div></div>
+    <button class="linkbtn" id="toFull">Pakai tampilan lengkap</button>
+    <button class="linkbtn" id="sGuide" style="margin-top:4px">Lihat panduan lagi</button>
+  </section>
+
+  <!-- BERANDA -->
+  <section id="vHome" hidden>
+    <div class="hero">
+      <div class="lbl" id="hLbl">Terkumpul</div>
+      <div class="amt num" id="hAmt">Rp 0</div>
+      <div class="of num" id="hOf"></div>
+      <div class="bar"><i id="hBar" style="width:0"></i></div>
+      <div class="stats">
+        <div><b class="num" id="hNeed">0</b><span>perlu ditagih</span></div>
+        <div><b class="num" id="hOcc">0</b><span>kamar terisi</span></div>
+        <div><b class="num" id="hEmpty">0</b><span>kamar kosong</span></div>
+      </div>
+    </div>
+    <div class="sec" id="attnSec">
+      <div class="sech"><h2>Perlu perhatian</h2><button id="seeAll">Lihat semua</button></div>
+      <div class="list" id="attnList"></div>
+    </div>
+    <div class="sec" id="coSec" hidden>
+      <div class="sech"><h2>Baru check-out</h2></div>
+      <div class="list" id="coList"></div>
+    </div>
+    <div class="sec">
+      <div class="sech"><h2>Semua kamar</h2></div>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Cari nama atau kamar" autocomplete="off"></label>
+      <div class="segc" id="filt" role="group" aria-label="Saring kamar">
+        <button data-f="all" aria-pressed="true">Semua</button><button data-f="attn" aria-pressed="false">Perlu ditagih</button><button data-f="empty" aria-pressed="false">Kosong</button>
+      </div>
+      <div id="floors"></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>Telat / belum bayar</span><span><i style="background:var(--orange)"></i>Jatuh tempo ≤ 3 hari</span><span><i style="background:var(--green)"></i>Lunas</span><span><i style="background:#4F7DF3"></i>Segera check-out</span></div>
+    </div>
+  </section>
+
+  <!-- TAGIHAN -->
+  <section id="vBills" hidden><div id="bills"></div></section>
+
+  <!-- KEUANGAN -->
+  <section id="vMoney" hidden>
+    <div class="mbar"><button class="ib press" id="mPrev" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><b id="mLbl"></b><button class="ib press" id="mNext" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="trio">
+      <div><b class="num" id="mIn">–</b><span>pemasukan</span></div>
+      <div><b class="num" id="mOut">–</b><span>pengeluaran</span></div>
+      <div class="net"><b class="num" id="mNet">–</b><span>laba bersih</span></div>
+    </div>
+    <a class="btn soft press" id="mShare" href="#" target="_blank" rel="noopener" style="margin-top:10px">Bagikan ringkasan lewat WhatsApp</a>
+    <div class="card" id="mTargetCard" style="padding:14px 16px;margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:14px;color:var(--t2)"><span>Target sewa bulan ini</span><span class="num" id="mPct"></span></div><div class="bar" style="background:var(--fill);margin:10px 0 0"><i id="mBar" style="background:var(--ink);width:0"></i></div><div class="num" id="mTarget" style="font-size:14px;color:var(--t2);margin-top:8px"></div></div>
+    <div class="sec"><div class="sech"><h2>Pengeluaran</h2><button id="addExp">+ Tambah</button></div><div class="list" id="mExp"></div></div>
+    <div class="sec"><div class="sech"><h2>Pembayaran sewa</h2></div><div class="list" id="mPay"></div></div>
+    <div class="sec"><div class="sech"><h2>6 bulan terakhir</h2></div><div class="card chart" id="six"></div>
+      <div class="legend"><span><i style="background:var(--ink)"></i>Pemasukan</span><span><i style="background:var(--t3)"></i>Pengeluaran</span><span>Angka kanan = laba</span></div></div>
+    <div class="sec"><div class="sech"><h2>Deposit</h2></div><div class="list" id="mDep"></div></div>
+  </section>
+
+  <!-- LAINNYA -->
+  <section id="vMore" hidden>
+    <div class="gh">Operasional</div>
+    <div class="list">
+      <button class="row link press" id="openRepairs"><span>Perbaikan</span><span class="cnt num" id="repCnt"></span><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg></button>
+      <button class="row link press" id="openLeads"><span>Calon penghuni</span><span class="cnt num" id="leadCnt"></span><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg></button>
+    </div>
+    <div class="gh">Tampilan</div>
+    <div class="list">
+      <div style="padding:10px 12px"><div class="segc" id="setTheme" role="group" aria-label="Tema"><button data-t="auto">Ikuti HP</button><button data-t="light">Terang</button><button data-t="dark">Gelap</button></div></div>
+      <label class="row"><span>Huruf besar</span><input type="checkbox" class="sw" id="setBig"></label>
+      <label class="row"><span>Mode sederhana</span><input type="checkbox" class="sw" id="setSimple"></label>
+      <label class="row"><span>Nama panggilan</span><input id="setName" placeholder="contoh: Nic" maxlength="30" autocomplete="off"></label>
+    </div>
+    <p class="gf">Pilihan tampilan tersimpan untuk namamu saja. Mode sederhana berisi daftar tagihan dengan tombol besar.</p>
+    <div class="gh">Akun</div>
+    <div class="list">
+      <div class="row"><span>Masuk sebagai</span><span class="cnt" id="whoAmI" style="margin-left:auto"></span></div>
+      <button class="row link press" id="replayGuide"><span>Lihat panduan lagi</span><svg class="chev" style="margin-left:auto" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg></button>
+      <button class="row link press" id="signOutBtn"><span style="color:var(--red);font-weight:600">Keluar dari HP ini</span></button>
+    </div>
+    <div id="dataGroup">
+    <div class="gh">Data</div>
+    <div class="list">
+      <a class="row link press" id="sheetLink" href="#" target="_blank" rel="noopener"><span>Buka Google Sheets</span><svg class="chev" style="margin-left:auto" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg></a>
+    </div>
+    <p class="gf">Semua data tersimpan di Google Sheets dan tersinkron ke semua HP. Riwayat perubahan ada di File, Version history.</p>
+    </div>
+    <p class="gf" style="text-align:center;margin-top:28px">N3 Home 1.0</p>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Menu">
+  <button class="press" data-v="Home" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2 2 11.4h20Z"/><rect x="5" y="13.2" width="14" height="8.6" rx="1"/></svg>Beranda</button>
+  <button class="press" data-v="Bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Tagihan<span class="dot" id="dotBills" hidden></span></button>
+  <button class="press" data-v="Money"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.2"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg>Keuangan</button>
+  <button class="press" data-v="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>Lainnya<span class="dot" id="dotMore" hidden style="background:var(--ink);color:var(--inv)"></span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- Detail kamar -->
+<form class="sheet" id="shRoom" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="rmTitle">Kamar</b><button type="submit" class="tr" id="rmSave">Simpan</button></div>
+  <div class="sbody">
+    <div class="segc" id="rmStatus" role="group" aria-label="Status kamar" style="margin-top:4px"><button type="button" data-s="Terisi">Terisi</button><button type="button" data-s="Kosong">Kosong</button></div>
+    <div id="rmPay"></div>
+    <div id="rmTenant">
+      <div class="gh">Penghuni</div>
+      <div class="list">
+        <label class="row"><span>Nama</span><input id="fName" placeholder="Nama penghuni" autocomplete="off"></label>
+        <label class="row"><span>WhatsApp</span><input id="fWa" inputmode="tel" placeholder="08xx xxxx xxxx" autocomplete="off"></label>
+        <button type="button" class="row link press" id="moveBtn"><span>Pindah ke kamar lain</span><svg class="chev" style="margin-left:auto" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="gh">Sewa</div>
+    <div class="list">
+      <label class="row"><span>Harga / bulan</span><i class="rp">Rp</i><input class="money num" id="fPrice" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+      <button type="button" class="row press tenantOnly" id="fDueBtn"><span>Jatuh tempo</span><em id="fDueTxt">Pilih tanggal</em><svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg></button>
+    </div>
+    <p class="gf" id="priceHint">Isi 0 kalau kamar ini tidak ditagih sewa.</p>
+    <div class="tenantOnly">
+      <div class="gh">Masa sewa</div>
+      <div class="list">
+        <label class="row"><span>Check-in</span><input type="date" id="fIn"></label>
+        <label class="row"><span>Check-out</span><input type="date" id="fOut"></label>
+      </div>
+      <div class="gh">Deposit</div>
+      <div class="list">
+        <label class="row"><span>Jumlah</span><i class="rp">Rp</i><input class="money num" id="fDep" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+        <label class="row"><span>Sudah diterima</span><input type="checkbox" class="sw" id="fDepIn"></label>
+      </div>
+    </div>
+    <div class="gh">Perbaikan</div>
+    <div class="list" id="rmRep"></div>
+    <div class="gh">Catatan</div>
+    <div class="list"><label class="row"><textarea id="fNote" placeholder="Contoh: AC perlu servis"></textarea></label></div>
+  </div>
+</form>
+
+<!-- Pilih tanggal jatuh tempo -->
+<div class="sheet" id="shDay" role="dialog" aria-modal="true" aria-labelledby="dyTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="dyTitle">Jatuh tempo</b><button type="button" class="tr" id="dyClear">Hapus</button></div>
+  <div class="sbody">
+    <p class="gf" style="margin:0 4px 10px">Pilih tanggal penghuni harus bayar setiap bulan.</p>
+    <div class="card days" id="dyGrid"></div>
+    <p class="gf">Untuk tanggal 29–31, di bulan yang lebih pendek otomatis memakai tanggal terakhir bulan itu.</p>
+  </div>
+</div>
+
+<!-- Catat pembayaran -->
+<form class="sheet" id="shPay" role="dialog" aria-modal="true" aria-labelledby="pyTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="pyTitle">Catat pembayaran</b><button type="submit" class="tr" id="pySave">Simpan</button></div>
+  <div class="sbody">
+    <p class="gf" id="pySub" style="margin:2px 4px 0"></p>
+    <div class="gh">Pembayaran</div>
+    <div class="list">
+      <label class="row"><span>Jumlah</span><i class="rp">Rp</i><input class="money num" id="pyAmt" inputmode="numeric" autocomplete="off" required></label>
+      <label class="row"><span>Untuk bulan</span><input type="month" id="pyMonth" required></label>
+      <label class="row"><span>Tanggal bayar</span><input type="date" id="pyDate" required></label>
+    </div>
+    <div class="gh">Metode</div>
+    <div class="segc" id="pyMethod" role="group" aria-label="Metode"><button type="button" data-m="Transfer">Transfer</button><button type="button" data-m="Tunai">Tunai</button><button type="button" data-m="QRIS">QRIS</button></div>
+  </div>
+</form>
+
+<!-- Kuitansi -->
+<div class="sheet" id="shRc" role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+  <div class="grab"></div>
+  <div class="sbar"><span></span><b id="rcTitle">Kuitansi</b><button type="button" class="tr" data-close>Selesai</button></div>
+  <div class="sbody">
+    <textarea id="rcText" readonly aria-label="Teks kuitansi"></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+      <button type="button" class="btn soft press" id="rcCopy">Salin</button>
+      <a class="btn wa press" id="rcWa" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+</div>
+
+<!-- Pengeluaran -->
+<form class="sheet" id="shExp" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="exTitle">Pengeluaran</b><button type="submit" class="tr" id="exSave">Simpan</button></div>
+  <div class="sbody">
+    <div class="gh">Kategori</div>
+    <div class="list"><div class="chips" id="exCats"></div></div>
+    <div class="gh">Detail</div>
+    <div class="list">
+      <label class="row"><span>Jumlah</span><i class="rp">Rp</i><input class="money num" id="exAmt" inputmode="numeric" autocomplete="off" required></label>
+      <label class="row"><span>Keterangan</span><input id="exDesc" placeholder="Opsional" autocomplete="off"></label>
+      <label class="row"><span>Tanggal</span><input type="date" id="exDate" required></label>
+      <label class="row"><span>Kamar</span><select id="exRoom"></select></label>
+    </div>
+  </div>
+</form>
+
+<!-- Check-out dan deposit -->
+<form class="sheet" id="shOut" role="dialog" aria-modal="true" aria-labelledby="otTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="otTitle">Check-out</b><button type="submit" class="tr" id="otSave">Selesai</button></div>
+  <div class="sbody">
+    <p class="gf" id="otSub" style="margin:2px 4px 0"></p>
+    <div class="gh">Pengembalian deposit</div>
+    <div class="list">
+      <label class="row"><span>Dikembalikan</span><i class="rp">Rp</i><input class="money num" id="otRefund" inputmode="numeric" autocomplete="off"></label>
+      <label class="row"><span>Alasan potongan</span><input id="otReason" placeholder="Kalau ada" autocomplete="off"></label>
+    </div>
+    <p class="gf" id="otCut"></p>
+  </div>
+</form>
+
+<!-- Daftar perbaikan -->
+<div class="sheet" id="shRepairs" role="dialog" aria-modal="true" aria-labelledby="rpsTitle">
+  <div class="grab"></div>
+  <div class="sbar"><span></span><b id="rpsTitle">Perbaikan</b><button type="button" class="tr" data-close>Selesai</button></div>
+  <div class="sbody"><button type="button" class="btn dark press" id="repNew" style="margin-top:4px">+ Lapor kerusakan</button><div id="repList"></div></div>
+</div>
+
+<!-- Lapor kerusakan -->
+<form class="sheet" id="shRep" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="rpTitle">Lapor kerusakan</b><button type="submit" class="tr" id="rpSave">Simpan</button></div>
+  <div class="sbody">
+    <div class="gh">Kerusakan</div>
+    <div class="list">
+      <label class="row"><span>Kamar</span><select id="rpRoom"></select></label>
+      <label class="row"><span>Tanggal</span><input type="date" id="rpDate" required></label>
+      <label class="row"><textarea id="rpIssue" placeholder="Contoh: AC tidak dingin, kran bocor" required></textarea></label>
+    </div>
+  </div>
+</form>
+
+<!-- Selesaikan perbaikan -->
+<form class="sheet" id="shFix" role="dialog" aria-modal="true" aria-labelledby="fxTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="fxTitle">Perbaikan selesai</b><button type="submit" class="tr" id="fxSave">Selesai</button></div>
+  <div class="sbody">
+    <p class="gf" id="fxSub" style="margin:2px 4px 0"></p>
+    <div class="gh">Biaya</div>
+    <div class="list"><label class="row"><span>Biaya</span><i class="rp">Rp</i><input class="money num" id="fxCost" inputmode="numeric" placeholder="0" autocomplete="off"></label></div>
+    <p class="gf">Biaya otomatis tercatat di Pengeluaran. Kosongkan kalau gratis.</p>
+  </div>
+</form>
+
+<!-- Daftar calon penghuni -->
+<div class="sheet" id="shLeads" role="dialog" aria-modal="true" aria-labelledby="ldsTitle">
+  <div class="grab"></div>
+  <div class="sbar"><span></span><b id="ldsTitle">Calon penghuni</b><button type="button" class="tr" data-close>Selesai</button></div>
+  <div class="sbody"><button type="button" class="btn dark press" id="leadNew" style="margin-top:4px">+ Tambah calon penghuni</button><div id="leadList"></div></div>
+</div>
+
+<!-- Form calon penghuni -->
+<form class="sheet" id="shLead" role="dialog" aria-modal="true" aria-labelledby="ldTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="ldTitle">Calon penghuni</b><button type="submit" class="tr" id="ldSave">Simpan</button></div>
+  <div class="sbody">
+    <div class="gh">Kontak</div>
+    <div class="list">
+      <label class="row"><span>Nama</span><input id="ldName" placeholder="Wajib" autocomplete="off" required></label>
+      <label class="row"><span>WhatsApp</span><input id="ldWa" inputmode="tel" placeholder="08xx" autocomplete="off"></label>
+    </div>
+    <div class="gh">Tahu dari</div>
+    <div class="list"><div class="chips" id="ldSrc"></div></div>
+    <div class="gh">Rencana</div>
+    <div class="list">
+      <label class="row"><span>Kamar</span><select id="ldRoom"></select></label>
+      <label class="row"><span>Check-in</span><input type="date" id="ldIn"></label>
+    </div>
+    <div class="gh">Status</div>
+    <div class="segc" id="ldSt" role="group" aria-label="Status"><button type="button" data-s="Baru">Baru</button><button type="button" data-s="Survei">Survei</button><button type="button" data-s="Deal">Deal</button><button type="button" data-s="Batal">Batal</button></div>
+    <div class="gh">Catatan</div>
+    <div class="list"><label class="row"><textarea id="ldNote" placeholder="Contoh: survei Sabtu, budget 2,5 juta"></textarea></label></div>
+    <div class="list" style="margin-top:22px" id="ldDelWrap"><button type="button" class="row danger press" id="ldDel">Hapus calon penghuni</button></div>
+  </div>
+</form>
+
+<!-- Pindah kamar -->
+<div class="sheet" id="shMove" role="dialog" aria-modal="true" aria-labelledby="mvTitle">
+  <div class="grab"></div>
+  <div class="sbar"><button type="button" class="tl" data-close>Batal</button><b id="mvTitle">Pindah kamar</b><span></span></div>
+  <div class="sbody"><p class="gf" id="mvSub" style="margin:2px 4px 0"></p><div class="gh">Pilih kamar kosong</div><div class="list" id="mvList"></div>
+  <p class="gf">Nama, WA, check-in, check-out, deposit dan riwayat bayar ikut pindah. Harga mengikuti harga kamar baru kalau sudah diisi.</p></div>
+</div>
+
+<!-- Konfirmasi -->
+<div class="sheet" id="shAsk" role="alertdialog" aria-modal="true" aria-labelledby="akTitle">
+  <div class="grab"></div>
+  <div class="sbody alert-box" style="padding-top:12px">
+    <h2 id="akTitle" style="font-size:20px;margin:6px 0 8px">Yakin?</h2>
+    <p id="akText"></p>
+    <button type="button" class="btn press" id="akYes" style="background:var(--red);color:#fff">Ya</button>
+    <button type="button" class="btn soft press" data-close>Batal</button>
+  </div>
+</div>
+
+<div id="snack" role="status"><span id="snText"></span><button type="button" id="snRc">Kuitansi</button><button type="button" id="snUndo">Batalkan</button></div>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="gi" id="gIcon"></div>
+  <h2 id="gTitle"></h2>
+  <p id="gText"></p>
+  <div class="gd" id="gDots"></div>
+  <button type="button" class="btn dark press" id="gNext" style="min-height:56px;max-width:460px">Lanjut</button>
+</div>
+
+<script>
+{
+// ---------- Utilitas ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const dots = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const rp = n => "Rp " + dots(n);
+const short = n => { const a = Math.abs(n), s = n < 0 ? "−" : ""; return a >= 1e6 ? s + "Rp " + (Math.round(a / 1e4) / 100).toLocaleString("id-ID") + " jt" : a >= 1e4 ? s + "Rp " + Math.round(a / 1e3) + " rb" : s + rp(a); };
+const digits = v => String(v || "").replace(/\D/g, "");
+const money = el => { const v = el.value.trim(); if (v === "0") return 0; const d = digits(v); return d ? Number(d) : ""; };
+const ymDate = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1); };
+const monthName = ym => ymDate(ym).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+const monthOnly = ym => ymDate(ym).toLocaleDateString("id-ID", { month: "long" });
+const monthShort = ym => ymDate(ym).toLocaleDateString("id-ID", { month: "short" });
+const isoDate = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+const dShort = iso => iso ? isoDate(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short" }) : "";
+const dLong = iso => iso ? isoDate(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "";
+const addMonth = (ym, k) => { const d = ymDate(ym); d.setMonth(d.getMonth() + k); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
+const haptic = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} };
+const I = {
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1 1 6 6-6 6"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5v3.6L3.8 16a1 1 0 0 0 .9 1.5h14.6a1 1 0 0 0 .9-1.5l-1.7-3.4V9A6.5 6.5 0 0 0 12 2.5Z"/><path d="M9.2 19a2.9 2.9 0 0 0 5.6 0Z"/></svg>',
+  house: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2 2 11.4h20Z"/><rect x="5" y="13.2" width="14" height="8.6" rx="1"/></svg>',
+};
+
+// ---------- Tampilan (tema, huruf, mode) ----------
+let prefs = { theme: "auto", big: false, simple: false, guided: true, name: "" };
+try { prefs = { ...prefs, ...JSON.parse(localStorage.getItem("n3prefs") || "{}") }; } catch (e) {}
+const isDark = () => prefs.theme === "dark" || (prefs.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+function applyPrefs() {
+  const h = document.documentElement;
+  if (prefs.theme === "light" || prefs.theme === "dark") h.dataset.theme = prefs.theme; else delete h.dataset.theme;
+  h.classList.toggle("big", !!prefs.big);
+  h.classList.toggle("simple", !!prefs.simple);
+  $("themeBtn").innerHTML = isDark() ? I.moon : I.sun;
+  $("themeBtn").setAttribute("aria-label", isDark() ? "Mode gelap, ketuk untuk terang" : "Mode terang, ketuk untuk gelap");
+  document.querySelectorAll("#setTheme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === prefs.theme));
+  $("setBig").checked = !!prefs.big; $("setSimple").checked = !!prefs.simple;
+  if (document.activeElement !== $("setName")) $("setName").value = prefs.name || "";
+  try { localStorage.setItem("n3prefs", JSON.stringify(prefs)); } catch (e) {}
+  const tc = document.getElementById("tc"); if (tc) tc.content = isDark() ? "#07080C" : "#E9EEF6";
+}
+function savePrefs(p) { prefs = { ...prefs, ...p }; applyPrefs(); if (D) render(); call("setPrefs", p).catch(() => {}); }
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyPrefs); } catch (e) {}
+applyPrefs();
+
+// ---------- Data ----------
+let D = null, view = "Home", filter = "all", q = "", mMonth = null, calDay = null;
+const full = r => r.status === "Terisi";
+const arrTotal = r => r.arrears.reduce((s, a) => s + a.amount, 0);
+const dueDay = r => Math.min(r.due, D.daysInMonth);
+const outDays = r => r.contractEnd ? Math.round((isoDate(r.contractEnd) - isoDate(D.todayIso)) / 864e5) : null;
+const outSoon = r => full(r) && outDays(r) !== null && outDays(r) <= 30;
+const openRepairs = code => (D.repairs || []).filter(x => x.room === code && x.status !== "Selesai");
+const paidEntry = (r, m) => D.history.find(h => h.code === r.code && h.month === (m || D.month));
+const needsPay = r => full(r) && !r.free && (r.arrears.length || !r.paid);
+const nm = r => r.tenant || "Penghuni " + r.code;
+const first = r => (r.tenant || "").trim().split(/\s+/)[0] || "penghuni";
+
+// Status satu kamar dalam bahasa sehari-hari: [teks, warna, urutan]
+function state(r) {
+  if (!full(r)) return ["Kosong", "", 99];
+  if (r.free) return ["Tidak ditagih", "", 90];
+  if (r.arrears.length) return ["Belum bayar " + r.arrears.map(a => monthOnly(a.month)).join(", "), "red", -100 - r.arrears.length];
+  if (r.paid) return ["Lunas " + monthOnly(D.month), "green", 80];
+  if (!r.due) return ["Belum bayar " + monthOnly(D.month), "", 60];
+  const left = dueDay(r) - D.today, tgl = dueDay(r) + " " + monthOnly(D.month);
+  if (left < 0) return ["Telat " + -left + " hari", "red", left];
+  if (left === 0) return ["Jatuh tempo hari ini", "red", 0];
+  if (left === 1) return ["Jatuh tempo besok", "orange", 1];
+  return ["Jatuh tempo " + left + " hari lagi · " + tgl, left <= 3 ? "orange" : "", left];
+}
+const waNum = x => { let n = digits(x.wa); if (!n) return ""; if (n.startsWith("0")) n = "62" + n.slice(1); else if (n.startsWith("8")) n = "62" + n; return n; };
+const waLink = (x, text) => "https://wa.me/" + waNum(x) + "?text=" + encodeURIComponent(text);
+function remindText(r) {
+  const out = [`Halo ${r.tenant || ""}, ini pengingat dari N3 Coliving untuk kamar ${r.code}.`];
+  if (r.arrears.length) out.push(`Masih ada sewa ${r.arrears.map(a => monthName(a.month)).join(", ")} sebesar ${rp(arrTotal(r))} yang belum dibayar.`);
+  if (!r.paid) out.push(`Sewa ${monthName(D.month)}${r.price ? " sebesar " + rp(r.price) : ""}${r.due ? " jatuh tempo tanggal " + dueDay(r) + " " + monthOnly(D.month) : ""}.`);
+  out.push("Kalau sudah transfer, mohon kirim bukti bayarnya ya. Terima kasih.");
+  return out.join(" ");
+}
+const renewText = r => `Halo ${r.tenant || ""}, masa sewa kamar ${r.code} di N3 Coliving sampai ${dLong(r.contractEnd)}. Apakah mau diperpanjang? Kabari kami ya supaya bisa kami siapkan. Terima kasih.`;
+const receiptText = h => ["*KUITANSI PEMBAYARAN*", "N3 Coliving", "", "No. " + (h.receipt || "-"), "Tanggal: " + dLong(h.date), "Diterima dari: " + (h.tenant || "-"),
+  "Kamar: " + h.code, "Untuk: Sewa " + monthName(h.month), "Jumlah: " + rp(h.amount), "Metode: " + h.method, "Status: *LUNAS*", "", "Terima kasih."].join("\n");
+
+// ---------- Render ----------
+function render() {
+  if (!D) return;
+  $("loading").hidden = true;
+  const occ = D.rooms.filter(full), need = occ.filter(needsPay).sort((a, b) => state(a)[2] - state(b)[2]);
+  const late = need.filter(r => state(r)[1] === "red"), soon = need.filter(r => state(r)[1] === "orange");
+  const got = D.history.filter(h => h.month === D.month).reduce((s, h) => s + h.amount, 0);
+  const target = occ.reduce((s, r) => s + (Number(r.price) || 0), 0);
+
+  // Salam dan ringkasan hari ini
+  const hr = new Date().getHours(), salam = hr < 4 ? "Selamat malam" : hr < 11 ? "Selamat pagi" : hr < 15 ? "Selamat siang" : hr < 18 ? "Selamat sore" : "Selamat malam";
+  $("greet").textContent = salam + (prefs.name ? ", " + prefs.name : "");
+  $("mini").textContent = { Home: "Beranda", Bills: "Tagihan", Money: "Keuangan", More: "Lainnya" }[view] && !prefs.simple ? { Home: "Beranda", Bills: "Tagihan", Money: "Keuangan", More: "Lainnya" }[view] : "N3 Coliving";
+  const day = isoDate(D.todayIso).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long" });
+  const bits = [];
+  if (late.length) bits.push(`<span class="r">${late.length} perlu ditagih sekarang</span>`);
+  if (soon.length) bits.push(`<span class="o">${soon.length} jatuh tempo segera</span>`);
+  if (!bits.length) bits.push(need.length ? `${need.length} belum bayar bulan ini` : `<span class="g">Semua sewa sudah lunas</span>`);
+  $("sub").innerHTML = `<b>${esc(day)}</b> · ${bits.join(" · ")}`;
+
+  // Beranda
+  $("hLbl").textContent = "Terkumpul " + monthOnly(D.month);
+  $("hAmt").textContent = rp(got); $("hOf").textContent = "dari " + rp(target) + " (" + (target ? Math.round(got / target * 100) : 0) + "%)";
+  $("hBar").style.width = (target ? Math.min(100, got / target * 100) : 0) + "%";
+  $("hNeed").textContent = need.length; $("hOcc").textContent = occ.length + "/" + D.rooms.length; $("hEmpty").textContent = D.rooms.length - occ.length;
+  const attn = need.slice(0, 5);
+  $("attnList").innerHTML = attn.length ? attn.map(tRow).join("") : `<div class="empty">Semua penghuni sudah bayar ${esc(monthOnly(D.month))}. Tidak ada yang perlu ditagih.</div>`;
+  $("seeAll").hidden = need.length <= 5;
+  $("seeAll").textContent = "Lihat semua (" + need.length + ")";
+  const cos = (D.deposits || []).filter(d => d.date && (isoDate(D.todayIso) - isoDate(d.date)) / 864e5 <= 30);
+  $("coSec").hidden = !cos.length;
+  $("coList").innerHTML = cos.map(d => {
+    const r = D.rooms.find(x => x.code === d.code), ago = Math.round((isoDate(D.todayIso) - isoDate(d.date)) / 864e5), again = r && full(r);
+    return `<button class="trow press" data-room="${esc(d.code)}"><span class="av empty">${esc(d.code.replace(" ", ""))}</span><div class="tx"><b>${esc(d.tenant || "Penghuni")} check-out</b><small>${esc(d.code)} · ${ago === 0 ? "hari ini" : ago + " hari lalu"}${d.deposit ? " · deposit kembali " + esc(short(d.refund)) : ""}</small></div><span class="tag ${again ? "green" : "orange"}">${again ? "Terisi lagi" : "Masih kosong"}</span></button>`;
+  }).join("");
+  const ql = q.trim().toLowerCase();
+  $("floors").innerHTML = ["Basement", "Lantai 1", "Lantai 2"].map(f => {
+    const rs = D.rooms.filter(r => r.floor === f); if (!rs.length) return "";
+    const n = rs.filter(full).length;
+    return `<div class="floor"><h3><b>${f}</b><span>${n} terisi · ${rs.length - n} kosong</span></h3><div class="grid">${rs.map(r => {
+      const [t, c] = state(r), on = full(r);
+      const ok = (filter === "all" || (filter === "attn" && needsPay(r)) || (filter === "empty" && !on)) && (!ql || (r.code + " " + r.tenant).toLowerCase().includes(ql));
+      const dot = c === "red" ? "red" : c === "orange" ? "orange" : c === "green" ? "green" : outSoon(r) ? "blue" : "";
+      return `<button class="room press ${on ? "on" : ""} ${ok ? "" : "dim"}" data-room="${esc(r.code)}" aria-label="${esc(r.code + ", " + (on ? nm(r) : "kosong") + ", " + t)}"><span class="c">${esc(r.room)}${dot ? `<i class="d ${dot}"></i>` : ""}</span><span class="n">${esc(on ? (r.tenant || "Terisi") : "Kosong")}</span><span class="s ${c ? "c-" + c : ""}">${esc(on ? t.replace(/ · .*/, "") : (r.price ? short(r.price) : ""))}</span></button>`;
+    }).join("")}</div></div>`;
+  }).join("");
+
+  // Tagihan
+  const groups = [
+    ["Perlu ditagih sekarang", need.filter(r => state(r)[1] === "red")],
+    ["Jatuh tempo segera", need.filter(r => state(r)[1] === "orange")],
+    ["Belum jatuh tempo", need.filter(r => !state(r)[1])],
+  ];
+  const outs = occ.filter(outSoon).sort((a, b) => outDays(a) - outDays(b));
+  const paid = occ.filter(r => r.paid && !r.free && !r.arrears.length);
+  let bh = groups.filter(g => g[1].length).map(([t, l]) => `<div class="sec"><div class="sech"><h2>${t}</h2><span style="color:var(--t2);font-size:15px">${l.length}</span></div><div class="list">${l.map(tRow).join("")}</div></div>`).join("");
+  if (!need.length) bh += `<div class="card allgood" style="margin-top:12px"><i>${I.check}</i><b>Semua sudah lunas</b><span>Tidak ada tagihan untuk ${esc(monthName(D.month))}.</span></div>`;
+  if (outs.length) bh += `<div class="sec"><div class="sech"><h2>Segera check-out</h2></div><div class="list">${outs.map(r => {
+    const d = outDays(r), w = waNum(r);
+    return `<div class="trow"><span class="av on">${esc(r.code.replace(" ", ""))}</span><button class="tx press" data-room="${esc(r.code)}" style="text-align:left"><b>${esc(nm(r))}</b><small class="${d <= 7 ? "c-red" : "c-orange"}">${d < 0 ? "Check-out lewat " + -d + " hari" : d === 0 ? "Check-out hari ini" : "Check-out " + d + " hari lagi"} · ${esc(dShort(r.contractEnd))}</small></button><div class="acts">${w ? `<a class="cb wa press" href="${esc(waLink(r, renewText(r)))}" target="_blank" rel="noopener" aria-label="Tawarkan perpanjangan ke ${esc(first(r))}">${I.wa}</a>` : ""}</div></div>`;
+  }).join("")}</div><p class="gf">Tombol hijau mengirim pesan tawaran perpanjangan.</p></div>`;
+  if (paid.length) bh += `<div class="sec"><div class="sech"><h2>Sudah lunas</h2><span style="color:var(--t2);font-size:15px">${paid.length}</span></div><div class="list">${paid.map(r => {
+    const p = paidEntry(r);
+    return `<div class="trow"><span class="av on">${esc(r.code.replace(" ", ""))}</span><button class="tx press" data-room="${esc(r.code)}" style="text-align:left"><b>${esc(nm(r))}</b><small class="c-green">Lunas${p ? " · " + esc(dShort(p.date)) + " · " + esc(p.method) : ""}</small></button>${p ? `<button class="cb press" style="background:var(--fill)" data-rc="${esc(p.id)}" aria-label="Kuitansi">${I.doc}</button>` : ""}</div>`;
+  }).join("")}</div></div>`;
+  $("bills").innerHTML = calendarHtml(occ) + bh;
+  $("dotBills").hidden = !late.length; $("dotBills").textContent = late.length;
+
+  renderMoney(); renderMore(); renderSimple();
+  if (curRoom) renderRoomPay();
+}
+
+// Kalender jatuh tempo bulan ini: titik per penghuni, ketuk tanggal untuk melihat siapa saja
+function calendarHtml(occ) {
+  const y = Number(D.month.slice(0, 4)), m = Number(D.month.slice(5, 7)), firstDow = (new Date(y, m - 1, 1).getDay() + 6) % 7;
+  const byDay = {};
+  occ.filter(r => r.due && !r.free).forEach(r => { const d = dueDay(r); (byDay[d] = byDay[d] || []).push(r); });
+  const color = r => r.paid && !r.arrears.length ? "green" : (state(r)[1] || "");
+  let cells = "";
+  for (let i = 0; i < firstDow; i++) cells += `<span class="blank"></span>`;
+  for (let d = 1; d <= D.daysInMonth; d++) {
+    const l = byDay[d] || [];
+    cells += `<button type="button" class="press ${d === D.today ? "today" : ""}" data-cal="${d}" aria-pressed="${calDay === d}" aria-label="Tanggal ${d}${l.length ? ", " + l.length + " jatuh tempo" : ""}">${d}<i>${l.slice(0, 3).map(r => `<b class="${color(r)}"></b>`).join("")}</i></button>`;
+  }
+  let pick = "";
+  if (calDay) {
+    const l = byDay[calDay] || [];
+    pick = `<div class="gh" style="margin-top:14px">Jatuh tempo tanggal ${calDay}</div>` + (l.length ? `<div class="list">${l.map(r => r.paid && !r.arrears.length
+      ? `<button class="trow press" data-room="${esc(r.code)}"><span class="av on">${esc(r.code.replace(" ", ""))}</span><div class="tx"><b>${esc(nm(r))}</b><small class="c-green">Lunas</small></div></button>` : tRow(r)).join("")}</div>`
+      : `<div class="card empty">Tidak ada penghuni yang jatuh tempo tanggal ini.</div>`);
+  }
+  return `<div class="sec" style="margin-top:10px"><div class="sech"><h2>${esc(monthName(D.month))}</h2><span style="color:var(--t2);font-size:14px">Ketuk tanggal</span></div>
+    <div class="card cal"><div class="wk">${["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(x => `<span>${x}</span>`).join("")}</div><div class="gr">${cells}</div></div>${pick}</div>`;
+}
+
+// Satu baris penghuni yang perlu ditagih: tombol WA dan tombol lunas
+function tRow(r) {
+  const [t, c] = state(r), amt = r.arrears.length ? arrTotal(r) + (r.paid ? 0 : Number(r.price) || 0) : r.price;
+  const m = r.arrears[0] ? r.arrears[0].month : D.month;
+  return `<div class="trow"><span class="av on">${esc(r.code.replace(" ", ""))}</span>
+    <button class="tx press" data-room="${esc(r.code)}" style="text-align:left"><b>${esc(nm(r))}</b><small class="${c ? "c-" + c : ""}">${esc(t)}${amt ? " · " + esc(short(amt)) : ""}</small></button>
+    <div class="acts"><a class="cb wa press" href="${esc(waLink(r, remindText(r)))}" target="_blank" rel="noopener" aria-label="Ingatkan ${esc(first(r))} lewat WhatsApp">${I.wa}</a><button class="cb ok press" data-quick="${esc(r.code)}" data-month="${m}" aria-label="Tandai ${esc(first(r))} sudah bayar ${esc(monthOnly(m))}">${I.check}</button></div></div>`;
+}
+
+function renderSimple() {
+  const occ = D.rooms.filter(full), need = occ.filter(needsPay).sort((a, b) => state(a)[2] - state(b)[2]);
+  const paid = occ.filter(r => r.paid && !r.free && !r.arrears.length), hot = need.filter(r => state(r)[1] === "red").length;
+  $("sTiles").innerHTML = `<div class="${hot ? "hot" : ""}"><b class="num">${need.length}</b><span>belum bayar</span></div><div><b class="num">${paid.length}</b><span>sudah bayar</span></div><div><b class="num">${D.rooms.length - occ.length}</b><span>kamar kosong</span></div>`;
+  $("sTitle").textContent = need.length ? "Perlu ditagih" : "Tagihan";
+  $("sList").innerHTML = need.length ? need.map(r => {
+    const [t, c] = state(r), m = r.arrears[0] ? r.arrears[0].month : D.month;
+    const amt = r.arrears.length ? r.arrears[0].amount : r.price;
+    return `<div class="s-card"><div class="s-head"><span class="av on">${esc(r.code.replace(" ", ""))}</span><div><b>${esc(nm(r))}</b><small>Kamar ${esc(r.code)}</small></div><span class="amt2 num">${amt ? esc(short(amt)) : ""}</span></div>
+      <div class="s-st ${c}">${esc(t)}</div>
+      <div class="s-btns"><a class="btn wa press" href="${esc(waLink(r, remindText(r)))}" target="_blank" rel="noopener">${I.wa}Ingatkan</a><button type="button" class="btn dark press" data-quick="${esc(r.code)}" data-month="${m}">${I.check}Sudah bayar</button></div></div>`;
+  }).join("") : `<div class="card allgood"><i>${I.check}</i><b>Semua sudah bayar</b><span>Tidak ada yang perlu ditagih bulan ${esc(monthOnly(D.month))}.</span></div>`;
+  $("sDoneWrap").hidden = !paid.length;
+  $("sDone").innerHTML = paid.map(r => { const p = paidEntry(r); return `<div class="s-ok"><i>✓</i><span>${esc(nm(r))} <small>· ${esc(r.code)}</small></span><small>${p ? esc(dShort(p.date)) : ""}</small></div>`; }).join("");
+}
+
+function renderMoney() {
+  const m = mMonth || D.month, occ = D.rooms.filter(full);
+  $("mLbl").textContent = monthName(m);
+  $("mNext").style.visibility = m >= D.month ? "hidden" : "visible";
+  const pays = D.history.filter(h => h.month === m), exps = D.expenses.filter(e => e.date.slice(0, 7) === m);
+  const inc = pays.reduce((s, h) => s + h.amount, 0), out = exps.reduce((s, e) => s + e.amount, 0);
+  $("mIn").textContent = short(inc); $("mOut").textContent = short(out); $("mNet").textContent = short(inc - out);
+  const target = occ.reduce((s, r) => s + (Number(r.price) || 0), 0);
+  $("mTargetCard").hidden = m !== D.month;
+  $("mPct").textContent = (target ? Math.round(inc / target * 100) : 0) + "%";
+  $("mBar").style.width = (target ? Math.min(100, inc / target * 100) : 0) + "%";
+  $("mTarget").textContent = rp(inc) + " dari " + rp(target);
+  $("mExp").innerHTML = exps.length ? exps.map(e => `<div class="kv"><span><b>${esc(e.category)}</b>${e.desc ? " · " + esc(e.desc) : ""}<br><small>${esc(dShort(e.date))}${e.room ? " · " + esc(e.room) : ""}</small></span><b class="num">${esc(short(e.amount))}</b><button class="xbtn press" data-dexp="${esc(e.id)}" aria-label="Hapus">${I.x}</button></div>`).join("")
+    : `<div class="empty">Belum ada pengeluaran bulan ini.</div>`;
+  $("mPay").innerHTML = pays.length ? pays.map(h => `<div class="kv"><span><b>${esc(h.code)}</b> · ${esc(h.tenant || "Penghuni")}<br><small>${esc(dShort(h.date))} · ${esc(h.method)}</small></span><b class="num">${esc(short(h.amount))}</b><button class="xbtn press" data-rc="${esc(h.id)}" aria-label="Kuitansi">${I.doc}</button><button class="xbtn press" data-del="${esc(h.id)}" aria-label="Hapus">${I.x}</button></div>`).join("")
+    : `<div class="empty">Belum ada pembayaran untuk bulan ini.</div>`;
+  const months = []; for (let k = 5; k >= 0; k--) months.push(addMonth(D.month, -k));
+  const ins = months.map(x => D.history.filter(h => h.month === x).reduce((s, h) => s + h.amount, 0));
+  const outs = months.map(x => D.expenses.filter(e => e.date.slice(0, 7) === x).reduce((s, e) => s + e.amount, 0));
+  const max = Math.max(1, ...ins, ...outs);
+  $("six").innerHTML = months.map((x, k) => `<div class="r"><span>${esc(monthShort(x))}</span><span class="t"><i style="width:${ins[k] / max * 100}%"></i><i class="e" style="width:${outs[k] / max * 100}%"></i></span><span class="v num">${ins[k] || outs[k] ? esc(short(ins[k] - outs[k])) : "–"}</span></div>`).join("");
+  const unpaid = occ.filter(r => !r.free && !pays.some(h => h.code === r.code));
+  const share = [`*Ringkasan N3 Coliving ${monthName(m)}*`, "", `Pemasukan sewa: ${rp(inc)}`, `Pengeluaran: ${rp(out)}`, `Laba bersih: ${rp(inc - out)}`,
+    `Kamar terisi: ${occ.length} dari ${D.rooms.length}`, "", unpaid.length ? "Belum bayar: " + unpaid.map(r => r.code + (r.tenant ? " (" + r.tenant + ")" : "")).join(", ") : "Semua penghuni sudah bayar."].join("\n");
+  $("mShare").href = "https://wa.me/?text=" + encodeURIComponent(share);
+  const held = occ.filter(r => r.depositIn).reduce((s, r) => s + (Number(r.deposit) || 0), 0);
+  $("mDep").innerHTML = `<div class="kv"><span>Deposit ditahan</span><b class="num">${esc(rp(held))}</b></div>` +
+    (D.deposits || []).slice(0, 5).map(d => `<div class="kv"><span>${esc(d.code)} · ${esc(d.tenant || "Penghuni")} check-out<br><small>${esc(dShort(d.date))}${d.cut ? " · dipotong " + esc(rp(d.cut)) + (d.reason ? " (" + esc(d.reason) + ")" : "") : ""}</small></span><b class="num">${esc(short(d.refund))}</b></div>`).join("");
+}
+
+function renderMore() {
+  const reps = D.repairs || [], open = reps.filter(x => x.status !== "Selesai");
+  $("repCnt").textContent = open.length ? open.length + " belum selesai" : "";
+  $("dotMore").hidden = !open.length; $("dotMore").textContent = open.length;
+  const leads = (D.leads || []).filter(l => l.status === "Baru" || l.status === "Survei");
+  $("leadCnt").textContent = leads.length ? leads.length + " aktif" : "";
+  $("sheetLink").href = D.sheetUrl || "#";
+  const repRow = x => `<div class="kv" style="align-items:flex-start"><span><b>${esc(x.room || "Umum")}</b> · ${esc(x.issue)}<br><small>${esc(dShort(x.date))}${x.status === "Selesai" ? " · selesai " + esc(dShort(x.done)) + (x.cost ? " · " + esc(rp(x.cost)) : "") : ""}</small>
+    ${x.status !== "Selesai" ? `<span style="display:flex;gap:8px;margin-top:10px">${x.status === "Dilaporkan" ? `<button class="btn soft sm press" data-repgo="${esc(x.id)}">Mulai dikerjakan</button>` : ""}<button class="btn dark sm press" data-repdone="${esc(x.id)}">Selesai</button></span>` : ""}</span>
+    <span class="tag ${x.status === "Dilaporkan" ? "red" : x.status === "Dikerjakan" ? "orange" : "green"}">${esc(x.status)}</span><button class="xbtn press" data-repdel="${esc(x.id)}" aria-label="Hapus">${I.x}</button></div>`;
+  $("repList").innerHTML = reps.length ? `<div class="gh">Belum selesai</div><div class="list">${open.length ? open.map(repRow).join("") : `<div class="empty">Tidak ada kerusakan.</div>`}</div>` +
+    (reps.length > open.length ? `<div class="gh">Selesai</div><div class="list">${reps.filter(x => x.status === "Selesai").slice(0, 10).map(repRow).join("")}</div>` : "")
+    : `<div class="card empty" style="margin-top:12px">Belum ada kerusakan yang dilaporkan.</div>`;
+  const all = D.leads || [];
+  const lRow = l => {
+    const r = D.rooms.find(x => x.code === l.room), can = r && !full(r) && (l.status === "Baru" || l.status === "Survei");
+    return `<div class="kv" style="align-items:flex-start"><span><b>${esc(l.name)}</b>${l.room ? " · " + esc(l.room) : ""}<br><small>${esc(l.source)}${l.moveIn ? " · check-in " + esc(dShort(l.moveIn)) : ""}${l.note ? " · " + esc(l.note) : ""}</small>
+      <span style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">${l.wa ? `<a class="btn wa sm press" href="${esc(waLink(l, "Halo " + l.name + ", terima kasih sudah tertarik dengan N3 Coliving."))}" target="_blank" rel="noopener">${I.wa}Chat</a>` : ""}${can ? `<button class="btn dark sm press" data-convert="${esc(l.id)}">Jadikan penghuni</button>` : ""}<button class="btn soft sm press" data-lead="${esc(l.id)}">Ubah</button></span></span>
+      <span class="tag ${l.status === "Deal" ? "green" : l.status === "Survei" ? "orange" : l.status === "Batal" ? "" : "red"}">${esc(l.status)}</span></div>`;
+  };
+  $("leadList").innerHTML = all.length ? `<div class="list" style="margin-top:14px">${all.map(lRow).join("")}</div>` : `<div class="card empty" style="margin-top:12px">Belum ada calon penghuni.</div>`;
+}
+
+function go(v) {
+  view = v;
+  ["Home", "Bills", "Money", "More"].forEach(x => $("v" + x).hidden = prefs.simple || x !== v);
+  $("vSimple").hidden = !prefs.simple;
+  if (D) $("mini").textContent = prefs.simple ? "N3 Coliving" : { Home: "Beranda", Bills: "Tagihan", Money: "Keuangan", More: "Lainnya" }[v];
+  document.querySelectorAll(".tabs button").forEach(b => b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  scrollTo({ top: 0 });
+}
+
+// ---------- Server ----------
+const API = String(window.N3_API || "").trim();
+const apiReady = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(API);
+let DEMO = false;
+let token = ""; try { token = localStorage.getItem("n3token") || ""; } catch (e) {}
+const READS = ["getData", "setPrefs", "logout"];
+const inflight = new Map();
+let outbox = []; try { outbox = JSON.parse(localStorage.getItem("n3outbox") || "[]"); } catch (e) {}
+const newId = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function saveOutbox() { try { localStorage.setItem("n3outbox", JSON.stringify(outbox)); } catch (e) {} showPending(); }
+function showPending() { const n = outbox.length; $("pend").hidden = !n || DEMO; $("pend").textContent = n + " perubahan belum terkirim. Dikirim otomatis saat ada internet."; }
+// Mengirim satu permintaan ke server data (Apps Script).
+async function post(action, args) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 30000);
+  let res;
+  try { res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, token, args }), signal: ctl.signal }); }
+  catch (e) { const er = new Error("Tidak ada koneksi internet."); er.net = true; throw er; }
+  finally { clearTimeout(t); }
+  let j; try { j = await res.json(); } catch (e) { const er = new Error("Server sedang sibuk. Coba lagi sebentar."); er.net = true; throw er; }
+  if (j.auth === false) { signOut(true); const er = new Error(j.error || "Silakan masuk lagi."); er.auth = true; throw er; }
+  if (!j.ok) throw new Error(j.error || "Terjadi kesalahan.");
+  return j.data;
+}
+// Semua tombol memakai ini. Perubahan yang gagal karena internet dicoba ulang, lalu disimpan di HP dan dikirim nanti.
+// Setiap perubahan punya nomor unik, jadi server tidak akan mencatatnya dua kali.
+function call(fn, arg) {
+  const args = arg === undefined ? {} : (arg !== null && typeof arg === "object" ? { ...arg } : { id: arg });
+  if (DEMO) return N3Demo.call(fn, args);
+  const key = fn + JSON.stringify(args);
+  if (inflight.has(key)) return inflight.get(key);
+  const write = READS.indexOf(fn) < 0;
+  if (write) args.opId = newId();
+  const p = (async () => {
+    for (let i = 0; ; i++) {
+      try { return await post(fn, args); }
+      catch (e) {
+        if (!e.net || !write) throw e;
+        if (i < 2) { await wait(1500 * (i + 1)); continue; }
+        outbox.push({ fn, args }); saveOutbox();
+        const er = new Error("Internet putus. Perubahan disimpan di HP dan dikirim otomatis saat internet kembali."); er.queued = true; throw er;
+      }
+    }
+  })().finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
+let flushing = false;
+async function flush() {
+  if (DEMO || flushing || !outbox.length || !token) return;
+  flushing = true; let sent = 0;
+  try {
+    while (outbox.length) {
+      try { await post(outbox[0].fn, outbox[0].args); sent++; }
+      catch (e) { if (e.net || e.auth) break; note("Satu perubahan tidak bisa disimpan: " + e.message); }
+      outbox.shift(); saveOutbox();
+    }
+  } finally { flushing = false; }
+  if (sent && !outbox.length) { snack("Perubahan yang tertunda sudah terkirim"); load(); }
+}
+addEventListener("online", () => flush());
+function signOut(expired) {
+  const go = () => {
+    try { ["n3token", "n3cache", "n3outbox"].forEach(k => localStorage.removeItem(k)); if (expired) sessionStorage.setItem("n3expired", "1"); } catch (e) {}
+    location.reload();
+  };
+  if (DEMO) { location.reload(); return; }
+  if (!expired && token && apiReady) fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "logout", token, args: {} }) }).catch(() => {}).finally(go);
+  else go();
+}
+const note = t => { $("note").textContent = t || ""; $("note").hidden = !t; };
+function apply(d) {
+  const firstLoad = !D; D = d; if (!mMonth) mMonth = D.month;
+  if (d.prefs) { prefs = { ...prefs, ...d.prefs }; applyPrefs(); }
+  if (!DEMO) try { localStorage.setItem("n3cache", JSON.stringify(d)); } catch (e) {}
+  $("whoAmI").textContent = DEMO ? "Latihan" : (d.me || "");
+  $("dataGroup").hidden = !d.sheetUrl;
+  note(""); render();
+  if (firstLoad) go(view);
+  if (!prefs.guided && !$("guide").classList.contains("show")) showGuide();
+  if (outbox.length) flush();
+}
+function load() {
+  $("refresh").classList.add("spin");
+  return call("getData").then(apply).catch(e => { if (!e.auth) note(e.net ? (D ? "Tidak ada internet. Yang tampil adalah data terakhir." : "Tidak ada internet. Periksa koneksi lalu ketuk tombol muat ulang.") : "Gagal memuat data: " + e.message); }).finally(() => $("refresh").classList.remove("spin"));
+}
+function busy(btn, p) {
+  btn.disabled = true;
+  return p.catch(e => { if (!e.auth) note(e.queued ? e.message : "Gagal menyimpan: " + e.message); }).finally(() => { btn.disabled = false; });
+}
+
+// ---------- Sheet (panel dari bawah) ----------
+const stack = [];
+function openSheet(id) {
+  const el = $(id); if (stack.includes(id)) return;
+  stack.push(id); el.style.zIndex = 60 + stack.length * 2; $("scrim").style.zIndex = 59 + stack.length * 2;
+  $("scrim").classList.add("on"); el.classList.add("open");
+  const b = el.querySelector(".sbody"); if (b) b.scrollTop = 0;
+}
+function closeSheet(id) {
+  id = id || stack[stack.length - 1]; if (!id) return;
+  const i = stack.indexOf(id); if (i < 0) return;
+  stack.splice(i, 1); $(id).classList.remove("open");
+  if (id === "shRoom") curRoom = null;
+  if (stack.length) $("scrim").style.zIndex = 59 + stack.length * 2; else $("scrim").classList.remove("on");
+}
+$("scrim").onclick = () => closeSheet();
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeSheet(b.closest(".sheet").id)));
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+// Geser ke bawah pada garis atas untuk menutup
+document.querySelectorAll(".sheet").forEach(sh => {
+  let y0 = null, dy = 0;
+  const g = sh.querySelector(".grab"), bar = sh.querySelector(".sbar") || g;
+  [g, bar].forEach(h => h && h.addEventListener("touchstart", e => { y0 = e.touches[0].clientY; dy = 0; sh.style.transition = "none"; }, { passive: true }));
+  sh.addEventListener("touchmove", e => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  sh.addEventListener("touchend", () => { if (y0 === null) return; sh.style.transition = ""; sh.style.transform = ""; if (dy > 110) closeSheet(sh.id); y0 = null; });
+});
+
+// ---------- Format uang otomatis: 1.000.000 / 11.000.000 ----------
+document.addEventListener("input", e => {
+  const el = e.target; if (!el.classList || !el.classList.contains("money")) return;
+  const raw = el.value.trim(), d = digits(raw).replace(/^0+(?=\d)/, "");
+  el.value = raw === "0" ? "0" : d ? dots(d) : "";
+  try { el.setSelectionRange(el.value.length, el.value.length); } catch (x) {}
+  if (el.id === "otRefund") updCut();
+});
+const setMoney = (el, v) => { el.value = v === 0 ? "0" : v ? dots(v) : ""; };
+
+// ---------- Segmented controls ----------
+function seg(id, attr, val) { $(id).querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset[attr] === val)); }
+function segVal(id, attr) { const b = $(id).querySelector("button[aria-pressed=true]"); return b ? b.dataset[attr] : ""; }
+["rmStatus", "pyMethod", "ldSt", "setTheme", "filt"].forEach(id => $(id).addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (id === "rmStatus") syncRoom();
+  if (id === "setTheme") savePrefs({ theme: b.dataset.t });
+  if (id === "filt") { filter = b.dataset.f; render(); }
+}));
+
+// ---------- Detail kamar ----------
+let curRoom = null, roomDue = "", pendingLead = null;
+function openRoom(code, preset) {
+  const r0 = D.rooms.find(x => x.code === code); if (!r0) return;
+  const r = { ...r0, ...(preset || {}) }; curRoom = r0; if (!preset) pendingLead = null;
+  $("rmTitle").textContent = r.code;
+  seg("rmStatus", "s", r.status);
+  $("fName").value = r.tenant || ""; $("fWa").value = r.wa || "";
+  setMoney($("fPrice"), r.price); roomDue = r.due || "";
+  $("fIn").value = r.since || ""; $("fOut").value = r.contractEnd || "";
+  setMoney($("fDep"), r.deposit); $("fDepIn").checked = !!r.depositIn; $("fNote").value = r.note || "";
+  syncRoom(); renderRoomRep(); openSheet("shRoom");
+}
+function syncRoom() {
+  const on = segVal("rmStatus", "s") === "Terisi";
+  $("rmTenant").hidden = !on;
+  document.querySelectorAll("#shRoom .tenantOnly").forEach(x => x.hidden = !on);
+  $("priceHint").hidden = !on;
+  $("moveBtn").hidden = !(on && curRoom && curRoom.status === "Terisi" && D.rooms.some(r => !full(r)));
+  $("fDueTxt").textContent = roomDue ? "Tanggal " + roomDue + " setiap bulan" : "Pilih tanggal";
+  $("fDueTxt").classList.toggle("set", !!roomDue);
+  renderRoomPay();
+}
+function renderRoomPay() {
+  if (!curRoom) return;
+  const r = D.rooms.find(x => x.code === curRoom.code) || curRoom, on = segVal("rmStatus", "s") === "Terisi";
+  if (!on || r.status !== "Terisi") { $("rmPay").innerHTML = ""; return; }
+  if (r.free) { $("rmPay").innerHTML = `<div class="paycard"><b>Tidak ditagih</b><div class="gf" style="margin:4px 0 0">Harga sewa 0, jadi kamar ini tidak masuk daftar tagihan.</div></div>`; return; }
+  const [t, c] = state(r), p = paidEntry(r);
+  $("rmPay").innerHTML = `<div class="paycard"><div class="top2"><b>${esc(monthName(D.month))}</b><span class="tag ${p ? "green" : c}">${p ? "Lunas" : esc(t.replace(/ · .*/, ""))}</span></div>
+    ${r.arrears.map(a => `<div class="arr"><span class="c-red" style="font-weight:600">Belum bayar ${esc(monthName(a.month))}</span><button type="button" class="btn dark sm press" data-quick="${esc(r.code)}" data-month="${a.month}">Lunas</button></div>`).join("")}
+    <div class="acts2">${p ? `<button type="button" class="btn soft sm press" data-rc="${esc(p.id)}">${I.doc}Kuitansi</button><button type="button" class="btn soft sm press" data-pay="${esc(r.code)}">Catat lain</button>`
+      : `<a class="btn wa sm press" href="${esc(waLink(r, remindText(r)))}" target="_blank" rel="noopener">${I.wa}Ingatkan</a><button type="button" class="btn dark sm press" data-quick="${esc(r.code)}" data-month="${D.month}">${I.check}Sudah bayar</button>`}</div></div>`;
+}
+function renderRoomRep() {
+  const l = openRepairs(curRoom.code);
+  $("rmRep").innerHTML = l.map(x => `<div class="kv"><span>${esc(x.issue)}<br><small>${esc(x.status)} · ${esc(dShort(x.date))}</small></span><button type="button" class="btn dark sm press" data-repdone="${esc(x.id)}">Selesai</button></div>`).join("") +
+    `<button type="button" class="row link press" data-addrep="${esc(curRoom.code)}"><span>Lapor kerusakan</span>${I.chev}</button>`;
+}
+function readRoom() {
+  const on = segVal("rmStatus", "s") === "Terisi";
+  return { row: curRoom.row, code: curRoom.code, status: on ? "Terisi" : "Kosong", tenant: $("fName").value.trim(), wa: $("fWa").value.trim(),
+    price: money($("fPrice")), due: roomDue, since: $("fIn").value, contractEnd: $("fOut").value, deposit: money($("fDep")), depositIn: $("fDepIn").checked, note: $("fNote").value.trim() };
+}
+function saveRoom(o, extra) {
+  const lead = pendingLead;
+  return busy($("rmSave"), call("saveRoom", { ...o, ...(extra || {}) }).then(x => {
+    apply(x); closeSheet("shRoom"); snack("Data " + o.code + " tersimpan"); haptic();
+    if (lead && x.rooms.some(r => r.code === lead.room && r.status === "Terisi")) { pendingLead = null; return call("saveLead", { ...lead, status: "Deal" }).then(apply); }
+  }));
+}
+$("shRoom").addEventListener("submit", e => {
+  e.preventDefault();
+  const o = readRoom(), leaving = curRoom.status === "Terisi" && o.status === "Kosong";
+  if (leaving && curRoom.depositIn && Number(curRoom.deposit) > 0) {
+    $("otSub").textContent = `${curRoom.code} · ${nm(curRoom)} · deposit ${rp(curRoom.deposit)}`;
+    setMoney($("otRefund"), curRoom.deposit); $("otReason").value = ""; updCut(); outRoom = o; openSheet("shOut");
+  } else if (leaving) ask("Check-out " + nm(curRoom) + "?", "Data penghuni di kamar " + curRoom.code + " dihapus. Riwayat pembayaran tetap tersimpan.", "Check-out", () => saveRoom(o));
+  else saveRoom(o);
+});
+let outRoom = null;
+function updCut() { const dep = Number(curRoom && curRoom.deposit) || 0, ref = Math.min(dep, Number(money($("otRefund"))) || 0); $("otCut").textContent = dep - ref > 0 ? "Dipotong " + rp(dep - ref) + " dari deposit." : "Deposit dikembalikan penuh."; }
+$("shOut").addEventListener("submit", e => { e.preventDefault(); closeSheet("shOut"); saveRoom(outRoom, { vacate: { refund: Number(money($("otRefund"))) || 0, reason: $("otReason").value.trim() } }); });
+
+// Pilih tanggal jatuh tempo (1-31)
+$("fDueBtn").onclick = () => {
+  $("dyGrid").innerHTML = Array.from({ length: 31 }, (_, i) => i + 1).map(d => `<button type="button" class="press ${d === D.today ? "today" : ""}" data-day="${d}" aria-pressed="${String(d) === String(roomDue)}">${d}</button>`).join("");
+  openSheet("shDay");
+};
+$("dyGrid").addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (!b) return; roomDue = Number(b.dataset.day); haptic(); closeSheet("shDay"); syncRoom(); });
+$("dyClear").onclick = () => { roomDue = ""; closeSheet("shDay"); syncRoom(); };
+
+// ---------- Pembayaran ----------
+let payFor = null;
+function openPay(code, month) {
+  const r = D.rooms.find(x => x.code === code); if (!r) return;
+  payFor = r; $("pySub").textContent = nm(r) + " · Kamar " + r.code;
+  setMoney($("pyAmt"), r.price || ""); $("pyMonth").value = month || (r.arrears[0] && r.arrears[0].month) || D.month; $("pyDate").value = D.todayIso;
+  seg("pyMethod", "m", "Transfer"); openSheet("shPay");
+}
+$("shPay").addEventListener("submit", e => {
+  e.preventDefault();
+  const amount = Number(money($("pyAmt"))); if (!(amount > 0)) return $("pyAmt").focus();
+  const p = { code: payFor.code, amount, method: segVal("pyMethod", "m") || "Transfer", date: $("pyDate").value, month: $("pyMonth").value };
+  const go2 = () => busy($("pySave"), call("addPayment", p).then(res => { apply(res.data); closeSheet("shPay"); haptic(); openReceipt(res.id); }));
+  if (D.history.some(h => h.code === p.code && h.month === p.month)) ask("Sudah tercatat", `${p.code} sudah bayar untuk ${monthName(p.month)}. Catat lagi?`, "Catat lagi", go2, true); else go2();
+});
+
+// Sekali ketuk "Sudah bayar": langsung tampil lunas, tersimpan di belakang, bisa dibatalkan
+let snackState = null, snackT = null;
+function snack(text, st) {
+  snackState = st || null; $("snText").textContent = text;
+  $("snRc").hidden = !st; $("snUndo").hidden = !st; $("snRc").disabled = !(st && st.id);
+  $("snack").classList.add("show"); clearTimeout(snackT); snackT = setTimeout(() => $("snack").classList.remove("show"), st ? 7000 : 2600);
+}
+function quickPay(code, month) {
+  const r = D.rooms.find(x => x.code === code); if (!r) return;
+  const m = month || (r.arrears[0] && r.arrears[0].month) || D.month, amount = Number(r.price) || 0;
+  if (!amount) return openPay(code, m);
+  haptic();
+  const before = JSON.stringify(D);
+  // Tampilkan lunas dulu supaya terasa instan
+  D.history.unshift({ date: D.todayIso, code, month: m, tenant: r.tenant, amount, method: "Transfer", id: "tmp", receipt: "" });
+  if (m === D.month) r.paid = true; r.arrears = r.arrears.filter(a => a.month !== m);
+  render();
+  const st = { id: null, cancelled: false };
+  snack(`${r.tenant ? first(r) : "Kamar " + r.code} lunas ${monthOnly(m)}`, st);
+  call("addPayment", { code, amount, method: "Transfer", date: D.todayIso, month: m }).then(res => {
+    st.id = res.id;
+    if (st.cancelled) return call("deletePayment", res.id).then(apply);
+    apply(res.data); if (snackState === st) $("snRc").disabled = false;
+  }).catch(err => {
+    if (err.queued && !st.cancelled) { snack("Tersimpan di HP. Dikirim saat internet kembali."); return; }
+    if (err.queued && st.cancelled) { outbox.pop(); saveOutbox(); }
+    D = JSON.parse(before); render(); if (!st.cancelled && !err.auth) note("Gagal menyimpan pembayaran " + code + ". Coba lagi. (" + err.message + ")");
+  });
+}
+$("snUndo").onclick = () => {
+  const st = snackState; $("snack").classList.remove("show"); if (!st) return;
+  st.cancelled = true; haptic();
+  if (st.id) call("deletePayment", st.id).then(x => { apply(x); snack("Dibatalkan"); }).catch(e => note("Gagal membatalkan: " + e.message));
+  else snack("Dibatalkan");
+};
+$("snRc").onclick = () => { const st = snackState; $("snack").classList.remove("show"); if (st && st.id) openReceipt(st.id); };
+
+function openReceipt(id) {
+  const h = D.history.find(x => x.id === id); if (!h) return;
+  const r = D.rooms.find(x => x.code === h.code) || {};
+  $("rcTitle").textContent = h.receipt || "Kuitansi";
+  $("rcText").value = receiptText(h);
+  $("rcWa").href = waLink(r, receiptText(h));
+  $("rcWa").innerHTML = I.wa + (waNum(r) ? "Kirim ke " + esc(first(r)) : "Kirim via WA");
+  openSheet("shRc");
+}
+$("rcCopy").onclick = () => {
+  const t = $("rcText"); t.select();
+  const ok = () => snack("Kuitansi disalin");
+  if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok).catch(() => { document.execCommand("copy"); ok(); }); else { document.execCommand("copy"); ok(); }
+};
+
+// ---------- Konfirmasi ----------
+let askFn = null;
+function ask(title, text, yes, fn, neutral) {
+  $("akTitle").textContent = title; $("akText").textContent = text; $("akYes").textContent = yes; askFn = fn;
+  $("akYes").style.background = neutral ? "var(--ink)" : "var(--red)"; $("akYes").style.color = neutral ? "var(--inv)" : "#fff";
+  openSheet("shAsk");
+}
+$("akYes").onclick = () => { const f = askFn; askFn = null; closeSheet("shAsk"); if (f) f(); };
+
+// ---------- Pengeluaran ----------
+let exCat = "Listrik";
+$("addExp").onclick = () => {
+  exCat = "Listrik";
+  $("exCats").innerHTML = D.categories.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === exCat}">${esc(c)}</button>`).join("");
+  $("exRoom").innerHTML = `<option value="">Umum</option>` + D.rooms.map(r => `<option>${esc(r.code)}</option>`).join("");
+  $("exAmt").value = ""; $("exDesc").value = ""; $("exDate").value = mMonth && mMonth !== D.month ? mMonth + "-01" : D.todayIso;
+  openSheet("shExp");
+};
+$("exCats").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; exCat = b.dataset.c; $("exCats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+$("shExp").addEventListener("submit", e => {
+  e.preventDefault();
+  const amount = Number(money($("exAmt"))); if (!(amount > 0)) return $("exAmt").focus();
+  busy($("exSave"), call("addExpense", { category: exCat, amount, desc: $("exDesc").value.trim(), date: $("exDate").value, room: $("exRoom").value }).then(x => { apply(x); closeSheet("shExp"); snack("Pengeluaran tercatat"); haptic(); }));
+});
+$("mPrev").onclick = () => { mMonth = addMonth(mMonth, -1); renderMoney(); };
+$("mNext").onclick = () => { if (mMonth < D.month) { mMonth = addMonth(mMonth, 1); renderMoney(); } };
+
+// ---------- Perbaikan ----------
+let fixId = null;
+function openRepForm(code) {
+  $("rpRoom").innerHTML = `<option value="">Umum (area bersama)</option>` + D.rooms.map(r => `<option ${r.code === code ? "selected" : ""}>${esc(r.code)}</option>`).join("");
+  $("rpIssue").value = ""; $("rpDate").value = D.todayIso; openSheet("shRep");
+}
+$("openRepairs").onclick = () => openSheet("shRepairs");
+$("repNew").onclick = () => openRepForm("");
+$("shRep").addEventListener("submit", e => {
+  e.preventDefault(); if (!$("rpIssue").value.trim()) return $("rpIssue").focus();
+  busy($("rpSave"), call("addRepair", { room: $("rpRoom").value, issue: $("rpIssue").value.trim(), date: $("rpDate").value }).then(x => { apply(x); closeSheet("shRep"); snack("Kerusakan dicatat"); if (curRoom) renderRoomRep(); }));
+});
+$("shFix").addEventListener("submit", e => {
+  e.preventDefault();
+  busy($("fxSave"), call("updateRepair", { id: fixId, status: "Selesai", cost: money($("fxCost")) }).then(x => { apply(x); closeSheet("shFix"); snack("Perbaikan selesai"); haptic(); if (curRoom) renderRoomRep(); }));
+});
+
+// ---------- Calon penghuni ----------
+let leadId = null, ldSrc = "Instagram";
+function openLead(id) {
+  const l = (D.leads || []).find(x => x.id === id) || { name: "", wa: "", source: "Instagram", room: "", moveIn: "", status: "Baru", note: "" };
+  leadId = id || null; ldSrc = l.source || "Instagram";
+  $("ldTitle").textContent = id ? "Ubah data" : "Calon penghuni baru";
+  $("ldName").value = l.name; $("ldWa").value = l.wa; $("ldIn").value = l.moveIn; $("ldNote").value = l.note;
+  $("ldSrc").innerHTML = D.sources.map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${s === ldSrc}">${esc(s)}</button>`).join("");
+  $("ldRoom").innerHTML = `<option value="">Belum tahu</option>` + D.rooms.map(r => `<option value="${esc(r.code)}" ${r.code === l.room ? "selected" : ""}>${esc(r.code)}${full(r) ? " (terisi)" : ""}</option>`).join("");
+  seg("ldSt", "s", l.status || "Baru"); $("ldDelWrap").hidden = !id; openSheet("shLead");
+}
+$("openLeads").onclick = () => openSheet("shLeads");
+$("leadNew").onclick = () => openLead(null);
+$("ldSrc").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ldSrc = b.dataset.s; $("ldSrc").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+$("shLead").addEventListener("submit", e => {
+  e.preventDefault(); if (!$("ldName").value.trim()) return $("ldName").focus();
+  busy($("ldSave"), call("saveLead", { id: leadId, name: $("ldName").value.trim(), wa: $("ldWa").value.trim(), source: ldSrc, room: $("ldRoom").value, moveIn: $("ldIn").value, status: segVal("ldSt", "s") || "Baru", note: $("ldNote").value.trim() })
+    .then(x => { apply(x); closeSheet("shLead"); snack("Tersimpan"); }));
+});
+$("ldDel").onclick = () => { const id = leadId; ask("Hapus " + $("ldName").value + "?", "Data calon penghuni ini akan dihapus.", "Hapus", () => call("deleteLead", id).then(x => { apply(x); closeSheet("shLead"); snack("Dihapus"); }).catch(e => note("Gagal: " + e.message))); };
+
+// ---------- Ketukan di seluruh aplikasi ----------
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-quick],[data-room],[data-pay],[data-rc],[data-del],[data-dexp],[data-addrep],[data-repgo],[data-repdone],[data-repdel],[data-lead],[data-convert]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.quick) { e.preventDefault(); return quickPay(d.quick, d.month); }
+  if (d.room) return openRoom(d.room);
+  if (d.pay) return openPay(d.pay, d.month);
+  if (d.rc) return openReceipt(d.rc);
+  if (d.addrep !== undefined) return openRepForm(d.addrep);
+  if (d.lead) return openLead(d.lead);
+  if (d.del) { const h = D.history.find(x => x.id === d.del); if (h) ask("Hapus pembayaran?", `${h.code} · ${monthName(h.month)} · ${rp(h.amount)}`, "Hapus", () => call("deletePayment", h.id).then(x => { apply(x); snack("Pembayaran dihapus"); }).catch(er => note("Gagal: " + er.message))); return; }
+  if (d.dexp) { const x = D.expenses.find(y => y.id === d.dexp); if (x) ask("Hapus pengeluaran?", `${x.category} · ${rp(x.amount)}`, "Hapus", () => call("deleteExpense", x.id).then(y => { apply(y); snack("Pengeluaran dihapus"); }).catch(er => note("Gagal: " + er.message))); return; }
+  if (d.repgo) return call("updateRepair", { id: d.repgo, status: "Dikerjakan" }).then(x => { apply(x); snack("Status: dikerjakan"); }).catch(er => note("Gagal: " + er.message));
+  if (d.repdone) { const x = D.repairs.find(y => y.id === d.repdone); if (!x) return; fixId = x.id; $("fxSub").textContent = (x.room || "Umum") + " · " + x.issue; $("fxCost").value = ""; return openSheet("shFix"); }
+  if (d.repdel) { const x = D.repairs.find(y => y.id === d.repdel); if (x) ask("Hapus laporan?", (x.room || "Umum") + " · " + x.issue, "Hapus", () => call("deleteRepair", x.id).then(y => { apply(y); snack("Laporan dihapus"); }).catch(er => note("Gagal: " + er.message))); return; }
+  if (d.convert) {
+    const l = D.leads.find(y => y.id === d.convert); if (!l) return;
+    pendingLead = l; closeSheet("shLeads");
+    return openRoom(l.room, { status: "Terisi", tenant: l.name, wa: l.wa, since: l.moveIn || D.todayIso, due: l.moveIn ? Number(l.moveIn.slice(8, 10)) : "" });
+  }
+});
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cal]"); if (!c) return;
+  const d = Number(c.dataset.cal); calDay = calDay === d ? null : d; haptic(); render();
+});
+$("moveBtn").onclick = () => {
+  const from = curRoom;
+  $("mvSub").textContent = nm(from) + " · sekarang di " + from.code;
+  $("mvList").innerHTML = D.rooms.filter(r => !full(r)).map(r => `<button type="button" class="row link press" data-moveto="${esc(r.code)}"><span>${esc(r.code)}</span><span class="cnt">${r.price ? esc(short(r.price)) : ""}</span>${I.chev}</button>`).join("");
+  openSheet("shMove");
+};
+$("mvList").addEventListener("click", e => {
+  const b = e.target.closest("[data-moveto]"); if (!b) return;
+  const from = curRoom, to = D.rooms.find(r => r.code === b.dataset.moveto);
+  ask("Pindahkan " + nm(from) + "?", `Dari ${from.code} ke ${to.code}. Kamar ${from.code} jadi kosong.`, "Pindahkan", () =>
+    call("moveTenant", { from: from.code, fromRow: from.row, to: to.code, toRow: to.row }).then(x => { apply(x); closeSheet("shMove"); closeSheet("shRoom"); snack(nm(from) + " pindah ke " + to.code); haptic(); }).catch(er => note("Gagal pindah kamar: " + er.message)), true);
+});
+addEventListener("scroll", () => { $("mini").classList.toggle("on", scrollY > 90); }, { passive: true });
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { go(b.dataset.v); haptic(); } });
+$("seeAll").onclick = () => go("Bills");
+$("refresh").onclick = () => { load(); haptic(); };
+$("themeBtn").onclick = () => { savePrefs({ theme: isDark() ? "light" : "dark" }); haptic(); };
+$("q").addEventListener("input", e => { q = e.target.value; render(); });
+$("setBig").onchange = e => savePrefs({ big: e.target.checked });
+$("setSimple").onchange = e => { savePrefs({ simple: e.target.checked, big: e.target.checked ? true : prefs.big }); go(view); };
+$("setName").addEventListener("change", e => savePrefs({ name: e.target.value.trim() }));
+$("toFull").onclick = () => { savePrefs({ simple: false }); go("Home"); };
+
+// ---------- Panduan pertama kali (Mode sederhana) ----------
+const GUIDE_SIMPLE = [
+  ["Siapa yang belum bayar", "Di layar utama kelihatan siapa saja yang belum bayar sewa. Yang paling mendesak ada di paling atas.", I.house],
+  ["Ingatkan penghuni", "Tekan tombol hijau Ingatkan. WhatsApp terbuka dengan pesan yang sudah jadi, tinggal tekan kirim.", I.wa],
+  ["Tandai sudah bayar", "Kalau uang sudah masuk, tekan Sudah bayar. Salah pencet? Tekan Batalkan yang muncul di bawah.", I.check],
+];
+const GUIDE_FULL = [
+  ["Beranda", "Uang masuk bulan ini dan daftar yang perlu perhatian. Ketuk kamar mana pun untuk melihat atau mengubah datanya.", I.house],
+  ["Tagih dan tandai lunas", "Tombol hijau membuka WhatsApp dengan pesan tagihan yang sudah jadi. Tombol centang menandai lunas, dan bisa dibatalkan.", I.wa],
+  ["Tagihan dan Keuangan", "Tab Tagihan berisi kalender jatuh tempo. Tab Keuangan berisi pengeluaran, laba, dan laporan bulanan.", I.doc],
+  ["Lainnya", "Perbaikan kamar, calon penghuni, tampilan, dan Mode sederhana untuk orang tua ada di tab Lainnya.", I.check],
+];
+let GUIDE = GUIDE_SIMPLE;
+let gStep = 0;
+function showGuide() { GUIDE = prefs.simple ? GUIDE_SIMPLE : GUIDE_FULL; gStep = 0; drawGuide(); $("guide").classList.add("show"); }
+function drawGuide() {
+  const [t, p, ic] = GUIDE[gStep];
+  $("gTitle").textContent = t; $("gText").textContent = p; $("gIcon").innerHTML = ic;
+  $("gDots").innerHTML = GUIDE.map((_, k) => `<i class="${k === gStep ? "on" : ""}"></i>`).join("");
+  $("gNext").textContent = gStep === GUIDE.length - 1 ? "Mulai" : "Lanjut";
+}
+$("gNext").onclick = () => { if (gStep < GUIDE.length - 1) { gStep++; drawGuide(); return; } $("guide").classList.remove("show"); savePrefs({ guided: true }); };
+
+$("replayGuide").onclick = () => showGuide();
+$("sGuide").onclick = () => showGuide();
+$("signOutBtn").onclick = () => {
+  const n = outbox.length;
+  ask("Keluar dari HP ini?", n ? n + " perubahan belum terkirim dan akan hilang. Untuk masuk lagi perlu PIN." : "Untuk masuk lagi perlu PIN. Data tetap aman di Google Sheets.", "Keluar", () => signOut(false));
+};
+
+// ---------- Sambutan dan PIN ----------
+const WELCOME = [
+  ["Selamat datang di N3 Home", "Semua kamar N3 Coliving dalam satu aplikasi. Datanya sama di semua HP keluarga.", "logo"],
+  ["Langsung tahu siapa yang belum bayar", "Yang paling mendesak selalu di paling atas, lengkap dengan sisa hari sampai jatuh tempo.", "bell"],
+  ["Menagih cukup satu ketuk", "Tombol Ingatkan membuka WhatsApp dengan pesan yang sudah jadi. Uang sudah masuk? Tekan Sudah bayar.", "wa"],
+];
+let wStep = 0, pin = "";
+function drawWelcome() {
+  const [t, p, ic] = WELCOME[wStep];
+  $("wArt").innerHTML = ic === "logo" ? '<img src="icon-512.png" alt="">' : `<div class="tile ${ic}">${I[ic]}</div>`;
+  $("wTitle").textContent = t; $("wText").textContent = p;
+  $("wDots").innerHTML = WELCOME.map((_, k) => `<i class="${k === wStep ? "on" : ""}"></i>`).join("");
+  $("wNext").textContent = wStep === WELCOME.length - 1 ? "Masuk" : "Lanjut";
+  $("wSkip").style.visibility = wStep === WELCOME.length - 1 ? "hidden" : "visible";
+}
+function showGate() {
+  $("gate").classList.add("show");
+  let seen = false; try { seen = localStorage.getItem("n3welcome") === "1"; } catch (e) {}
+  if (!seen) { wStep = 0; drawWelcome(); $("gWelcome").hidden = false; $("gPin").hidden = true; }
+  else showPin();
+}
+function showPin() {
+  try { localStorage.setItem("n3welcome", "1"); } catch (e) {}
+  $("gWelcome").hidden = true; $("gPin").hidden = false; pin = ""; drawPin();
+  let expired = false; try { expired = sessionStorage.getItem("n3expired") === "1"; sessionStorage.removeItem("n3expired"); } catch (e) {}
+  if (!apiReady) pinMsg("Aplikasi belum tersambung ke server. Untuk sekarang, coba dulu dengan data contoh.", true);
+  else pinMsg(expired ? "Sesi berakhir. Masukkan PIN lagi." : "6 angka PIN N3 Home", expired);
+}
+const pinMsg = (t, err) => { $("pinMsg").textContent = t; $("pinMsg").classList.toggle("err", !!err); };
+const drawPin = () => $("pDots").querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", k < pin.length));
+$("wNext").onclick = () => { haptic(); if (wStep < WELCOME.length - 1) { wStep++; drawWelcome(); } else showPin(); };
+$("wSkip").onclick = () => showPin();
+function pinKey(k) {
+  if ($("pad").classList.contains("wait")) return;
+  if (k === "del") pin = pin.slice(0, -1);
+  else if (pin.length < 6) pin += k;
+  haptic(); drawPin();
+  if (pin.length === 6) submitPin();
+}
+$("pad").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pinKey(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if (!$("gate").classList.contains("show") || $("gPin").hidden) return;
+  if (/^\d$/.test(e.key)) pinKey(e.key); else if (e.key === "Backspace") pinKey("del");
+});
+function pinFail(t) {
+  pin = ""; drawPin(); pinMsg(t, true);
+  const d = $("pDots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake");
+  try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (e) {}
+}
+async function submitPin() {
+  if (!apiReady) return pinFail("Aplikasi belum tersambung ke server. Pakai Coba dulu di bawah.");
+  $("pad").classList.add("wait"); pinMsg("Memeriksa...");
+  try {
+    let res;
+    try { res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "login", args: { pin } }) }); }
+    catch (e) { throw new Error("Tidak ada internet. Periksa koneksi lalu coba lagi."); }
+    const j = await res.json().catch(() => ({ ok: false, error: "Server sedang sibuk. Coba lagi sebentar." }));
+    if (!j.ok) throw new Error(j.error || "PIN salah. Coba lagi.");
+    token = j.data.token;
+    try { localStorage.setItem("n3token", token); localStorage.removeItem("n3cache"); } catch (e) {}
+    $("gate").classList.remove("show"); pin = "";
+    boot();
+  } catch (e) { pinFail(e.message); }
+  finally { $("pad").classList.remove("wait"); }
+}
+$("tryDemo").onclick = () => {
+  DEMO = true; N3Demo.start(prefs);
+  document.documentElement.classList.add("demo"); $("demoBar").hidden = false;
+  $("gate").classList.remove("show"); D = null; view = "Home"; go(view); load();
+};
+$("demoExit").onclick = () => location.reload();
+
+// ---------- Mulai ----------
+function boot() {
+  try { const c = JSON.parse(localStorage.getItem("n3cache") || "null"); if (c && c.rooms) { D = c; mMonth = c.month; render(); go(view); } } catch (e) {}
+  if (!D) go(view);
+  showPending();
+  load();
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && D && (token || DEMO)) load(); });
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if (token) boot(); else { go(view); showGate(); }
+}
+</script>
+</body>
+</html>
